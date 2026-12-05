@@ -1,0 +1,69 @@
+[package]
+name = "orbit-convert"
+version = "0.1.0"
+description = "OrbitConvert — Context-aware radial file converter for Windows"
+authors = ["OrbitConvert"]
+edition = "2021"
+
+[lib]
+name = "orbit_convert_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-shell = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+async-trait = "0.1"
+thiserror = "2"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+trash = "5"
+
+# Image & vector processing
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "bmp", "tiff", "ico", "avif"] }
+resvg = "0.45"
+usvg = "0.45"
+tiny-skia = "0.11"
+ico = "0.4"
+
+# PDF & documents
+lopdf = "0.35"
+printpdf = "0.7"
+
+# Archives
+zip = "2"
+tar = "0.4"
+flate2 = "1"
+sevenz-rust = "0.6"
+
+# Data & markup formats
+serde_yaml = "0.9"
+toml = "0.8"
+csv = "1"
+pulldown-cmark = "0.12"
+htmd = "0.1"
+roxmltree = "0.20"
+regex = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+  "Win32_Foundation",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell",
+  "Win32_UI_Accessibility",
+  "Win32_System_Com",
+  "Win32_System_Ole",
+  "Win32_System_Threading",
+  "Win32_Security",
+  "Win32_Graphics_Gdi",
+  "Win32_Graphics_Imaging",
+  "Storage_Streams",
+  "Data_Pdf",
+  "Graphics_Imaging",
+] }

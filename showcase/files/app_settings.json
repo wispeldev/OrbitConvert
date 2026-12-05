@@ -1,0 +1,15 @@
+{
+  "app": "OrbitConvert",
+  "version": "0.1.0",
+  "theme": "obsidianGlass",
+  "hotkey": "Ctrl+Shift+LeftClick",
+  "engines": [
+    "PureRust",
+    "WinRT",
+    "FFmpeg"
+  ],
+  "metrics": {
+    "startupMs": 42,
+    "memoryMb": 29
+  }
+}

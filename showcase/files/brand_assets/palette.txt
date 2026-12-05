@@ -1,0 +1,3 @@
+Obsidian: #0D1017
+Cyan: #38BDF8
+Violet: #A855F7

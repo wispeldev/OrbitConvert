@@ -1,0 +1,416 @@
+.radial-root {
+  width: 560px;
+  height: 560px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  overflow: visible;
+}
+
+.radial-svg {
+  display: block;
+  width: 560px;
+  height: 560px;
+  cursor: pointer;
+  animation: wheel-pop-in 190ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: center center;
+}
+
+@keyframes wheel-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.radial-orbit-guide {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.04);
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+  pointer-events: none;
+}
+
+.radial-slice {
+  opacity: 0;
+  animation: slice-fade-in 210ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: 280px 280px;
+}
+
+@keyframes slice-fade-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.radial-slice-bg {
+  fill: var(--oc-ring-bg);
+  transition: fill 130ms ease, filter 130ms ease;
+}
+
+.radial-slice-border {
+  fill: none;
+  stroke: var(--oc-border);
+  stroke-width: 1;
+  transition: stroke 130ms ease, stroke-width 130ms ease;
+}
+
+.radial-slice.is-hovered .radial-slice-bg,
+.radial-slice.is-active-parent .radial-slice-bg {
+  fill: var(--oc-ring-hover);
+}
+
+.radial-slice.is-hovered .radial-slice-border,
+.radial-slice.is-active-parent .radial-slice-border {
+  stroke: var(--slice-accent, var(--wheel-accent));
+  stroke-width: 1.5;
+}
+
+.radial-slice.is-hovered {
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--slice-accent, var(--wheel-accent)) 45%, transparent));
+}
+
+.radial-slice.is-disabled .radial-slice-bg {
+  fill: var(--oc-ring-disabled);
+}
+
+.radial-slice.is-disabled .radial-slice-content {
+  opacity: 0.42;
+}
+
+.radial-slice-fo {
+  pointer-events: none;
+  overflow: visible;
+}
+
+.radial-slice-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+  color: var(--oc-text);
+  transition: transform 130ms ease, color 130ms ease;
+}
+
+.radial-slice.is-hovered .radial-slice-content,
+.radial-slice.is-active-parent .radial-slice-content {
+  transform: scale(1.05);
+}
+
+.radial-slice-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--slice-accent, var(--wheel-accent));
+}
+
+.radial-slice-label {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  max-width: 70px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+.radial-chevron path {
+  fill: none;
+  stroke: var(--oc-text-muted);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 130ms ease;
+}
+
+.radial-slice.is-hovered .radial-chevron path,
+.radial-slice.is-active-parent .radial-chevron path {
+  stroke: var(--slice-accent, var(--wheel-accent));
+}
+
+.radial-lock-badge {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  color: #fbbf24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Outer Sub-Arc Ring */
+.radial-sub-slice {
+  opacity: 0;
+  transform-origin: 280px 280px;
+  animation: sub-spring-out 220ms cubic-bezier(0.2, 1.18, 0.36, 1) forwards;
+}
+
+@keyframes sub-spring-out {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.radial-sub-bg {
+  fill: var(--oc-surface-elevated);
+  transition: fill 120ms ease;
+}
+
+.radial-sub-border {
+  fill: none;
+  stroke: var(--oc-border);
+  stroke-width: 1;
+  transition: stroke 120ms ease, stroke-width 120ms ease;
+}
+
+.radial-sub-slice.is-hovered .radial-sub-bg {
+  fill: var(--oc-surface-hover);
+}
+
+.radial-sub-slice.is-hovered .radial-sub-border {
+  stroke: var(--slice-accent, var(--wheel-accent));
+  stroke-width: 1.6;
+}
+
+.radial-sub-slice.is-hovered {
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--slice-accent, var(--wheel-accent)) 45%, transparent));
+}
+
+.radial-sub-slice.is-disabled .radial-sub-content {
+  opacity: 0.42;
+}
+
+.radial-sub-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  color: var(--oc-text);
+}
+
+.radial-sub-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.12;
+  max-width: 72px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.radial-sub-ext {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--slice-accent, var(--wheel-accent));
+  opacity: 0.92;
+}
+
+/* Center Hub */
+.radial-hub {
+  cursor: pointer;
+}
+
+.radial-hub-bg {
+  fill: var(--oc-hub-bg);
+  transition: fill 150ms ease;
+}
+
+.radial-hub-ring {
+  fill: none;
+  stroke: var(--wheel-accent);
+  stroke-opacity: 0.72;
+  stroke-width: 1.5;
+  transition: stroke-opacity 150ms ease, stroke-width 150ms ease;
+}
+
+.radial-hub:hover .radial-hub-ring {
+  stroke-opacity: 1;
+  stroke-width: 2;
+}
+
+.radial-hub-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px;
+  text-align: center;
+}
+
+.radial-hub-icon {
+  color: var(--wheel-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--wheel-accent) 45%, transparent));
+}
+
+.radial-hub-title {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--oc-text);
+  max-width: 82px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+.radial-hub-title.is-preview {
+  color: var(--oc-text);
+}
+
+.radial-hub-title.is-warn {
+  color: #fbbf24;
+}
+
+.radial-hub-meta {
+  font-size: 9.5px;
+  font-weight: 500;
+  color: var(--oc-text-muted);
+}
+
+.radial-hub-pill {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--wheel-accent) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--wheel-accent) 42%, transparent);
+  color: var(--wheel-accent);
+}
+
+.radial-hub-hint {
+  font-size: 8.5px;
+  line-height: 1.15;
+  color: #fcd34d;
+  max-width: 82px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.radial-install-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  width: min(440px, calc(100% - 28px));
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: rgba(13, 17, 26, 0.96);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(18px);
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 30;
+}
+
+.radial-install-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.radial-install-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fcd34d;
+}
+
+.radial-install-close {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.radial-install-close:hover {
+  color: #f8fafc;
+}
+
+.radial-install-msg {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #cbd5e1;
+}
+
+.radial-install-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.radial-install-cmd {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 10px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #7dd3fc;
+}
+
+.radial-install-btn {
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  background: rgba(56, 189, 248, 0.18);
+  color: #e0f2fe;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.radial-install-btn:hover {
+  background: rgba(56, 189, 248, 0.32);
+  border-color: rgba(56, 189, 248, 0.8);
+}

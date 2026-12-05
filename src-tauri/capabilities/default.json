@@ -1,0 +1,16 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capabilities for all OrbitConvert windows",
+  "windows": [
+    "radial-overlay",
+    "progress-capsule",
+    "settings-dashboard"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:default",
+    "core:event:default",
+    "shell:default"
+  ]
+}

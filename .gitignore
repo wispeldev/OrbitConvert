@@ -1,0 +1,12 @@
+# Dependencies & build artifacts
+node_modules/
+dist/
+dist-ssr/
+src-tauri/target/
+src-tauri/gen/
+
+# Logs & temporary showcase outputs
+*.log
+showcase/verify_frames*/
+.DS_Store
+Thumbs.db

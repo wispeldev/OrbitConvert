@@ -1,0 +1,169 @@
+:root {
+  color-scheme: dark;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  /* Default Theme: Obsidian Glass */
+  --oc-surface: rgba(13, 16, 23, 0.86);
+  --oc-surface-elevated: rgba(20, 25, 36, 0.9);
+  --oc-surface-hover: rgba(32, 40, 56, 0.94);
+  --oc-surface-solid: #0d1017;
+  --oc-surface-muted: rgba(255, 255, 255, 0.045);
+  --oc-border: rgba(255, 255, 255, 0.14);
+  --oc-border-strong: rgba(255, 255, 255, 0.26);
+  --oc-text: #f4f6fb;
+  --oc-text-secondary: rgba(226, 232, 240, 0.72);
+  --oc-text-muted: rgba(148, 163, 184, 0.75);
+  --oc-blur: 22px;
+  --oc-shadow: 0 20px 52px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --oc-ring-bg: rgba(13, 16, 23, 0.84);
+  --oc-ring-hover: rgba(24, 31, 46, 0.94);
+  --oc-ring-disabled: rgba(13, 16, 23, 0.56);
+  --oc-hub-bg: rgba(11, 14, 21, 0.92);
+  --oc-accent: #38bdf8;
+  --oc-accent-glow: rgba(56, 189, 248, 0.35);
+  --oc-success: #10b981;
+  --oc-warning: #f59e0b;
+  --oc-danger: #f43f5e;
+  --oc-dashboard-bg: radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.11), transparent 42%),
+    radial-gradient(circle at 86% 88%, rgba(168, 85, 247, 0.11), transparent 44%),
+    #0a0d14;
+}
+
+[data-theme="obsidianGlass"] {
+  --oc-surface: rgba(13, 16, 23, 0.86);
+  --oc-surface-elevated: rgba(20, 25, 36, 0.9);
+  --oc-surface-hover: rgba(32, 40, 56, 0.94);
+  --oc-surface-solid: #0d1017;
+  --oc-surface-muted: rgba(255, 255, 255, 0.045);
+  --oc-border: rgba(255, 255, 255, 0.14);
+  --oc-border-strong: rgba(255, 255, 255, 0.28);
+  --oc-text: #f4f6fb;
+  --oc-text-secondary: rgba(226, 232, 240, 0.72);
+  --oc-text-muted: rgba(148, 163, 184, 0.75);
+  --oc-blur: 22px;
+  --oc-shadow: 0 20px 52px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --oc-ring-bg: rgba(13, 16, 23, 0.86);
+  --oc-ring-hover: rgba(26, 33, 49, 0.95);
+  --oc-ring-disabled: rgba(13, 16, 23, 0.56);
+  --oc-hub-bg: rgba(11, 14, 21, 0.93);
+  --oc-dashboard-bg: radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.11), transparent 42%),
+    radial-gradient(circle at 86% 88%, rgba(168, 85, 247, 0.11), transparent 44%),
+    #0a0d14;
+}
+
+[data-theme="cyberpunkNeon"] {
+  --oc-surface: rgba(10, 7, 24, 0.9);
+  --oc-surface-elevated: rgba(18, 12, 40, 0.94);
+  --oc-surface-hover: rgba(32, 18, 66, 0.96);
+  --oc-surface-solid: #090617;
+  --oc-surface-muted: rgba(0, 245, 212, 0.06);
+  --oc-border: rgba(0, 245, 212, 0.34);
+  --oc-border-strong: rgba(255, 42, 133, 0.68);
+  --oc-text: #f0fdfa;
+  --oc-text-secondary: rgba(165, 243, 252, 0.8);
+  --oc-text-muted: rgba(196, 181, 253, 0.72);
+  --oc-blur: 18px;
+  --oc-shadow: 0 0 34px rgba(0, 245, 212, 0.2), 0 16px 40px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(0, 245, 212, 0.24);
+  --oc-ring-bg: rgba(12, 8, 28, 0.9);
+  --oc-ring-hover: rgba(28, 15, 58, 0.96);
+  --oc-ring-disabled: rgba(12, 8, 28, 0.55);
+  --oc-hub-bg: rgba(9, 6, 22, 0.96);
+  --oc-accent: #00f5d4;
+  --oc-accent-glow: rgba(0, 245, 212, 0.45);
+  --oc-dashboard-bg: radial-gradient(circle at 14% 18%, rgba(0, 245, 212, 0.14), transparent 38%),
+    radial-gradient(circle at 86% 84%, rgba(255, 42, 133, 0.16), transparent 40%),
+    #070512;
+}
+
+[data-theme="minimalistMonochrome"] {
+  --oc-surface: rgba(22, 22, 26, 0.92);
+  --oc-surface-elevated: rgba(34, 34, 39, 0.95);
+  --oc-surface-hover: rgba(48, 48, 55, 0.98);
+  --oc-surface-solid: #141417;
+  --oc-surface-muted: rgba(255, 255, 255, 0.055);
+  --oc-border: rgba(255, 255, 255, 0.16);
+  --oc-border-strong: rgba(255, 255, 255, 0.42);
+  --oc-text: #fafafa;
+  --oc-text-secondary: rgba(228, 228, 231, 0.78);
+  --oc-text-muted: rgba(161, 161, 170, 0.78);
+  --oc-blur: 16px;
+  --oc-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --oc-ring-bg: rgba(24, 24, 28, 0.92);
+  --oc-ring-hover: rgba(44, 44, 50, 0.98);
+  --oc-ring-disabled: rgba(24, 24, 28, 0.52);
+  --oc-hub-bg: rgba(18, 18, 22, 0.96);
+  --oc-accent: #e4e4e7;
+  --oc-accent-glow: rgba(244, 244, 245, 0.25);
+  --oc-dashboard-bg: linear-gradient(160deg, #16161a 0%, #0e0e11 100%);
+}
+
+[data-theme="warmAcrylic"] {
+  --oc-surface: rgba(28, 22, 18, 0.88);
+  --oc-surface-elevated: rgba(40, 31, 25, 0.92);
+  --oc-surface-hover: rgba(56, 43, 34, 0.96);
+  --oc-surface-solid: #1c1612;
+  --oc-surface-muted: rgba(251, 191, 36, 0.065);
+  --oc-border: rgba(251, 191, 36, 0.22);
+  --oc-border-strong: rgba(251, 191, 36, 0.44);
+  --oc-text: #fef7ed;
+  --oc-text-secondary: rgba(253, 230, 200, 0.78);
+  --oc-text-muted: rgba(214, 184, 152, 0.75);
+  --oc-blur: 24px;
+  --oc-shadow: 0 22px 54px rgba(10, 6, 3, 0.68), inset 0 1px 0 rgba(253, 224, 171, 0.14);
+  --oc-ring-bg: rgba(29, 23, 19, 0.88);
+  --oc-ring-hover: rgba(52, 40, 31, 0.95);
+  --oc-ring-disabled: rgba(29, 23, 19, 0.56);
+  --oc-hub-bg: rgba(24, 18, 14, 0.94);
+  --oc-accent: #f59e0b;
+  --oc-accent-glow: rgba(245, 158, 11, 0.35);
+  --oc-dashboard-bg: radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.12), transparent 44%),
+    radial-gradient(circle at 82% 88%, rgba(244, 63, 94, 0.09), transparent 44%),
+    #15100d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  user-select: none;
+  color: var(--oc-text);
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* Custom sleek scrollbar for Dashboard lists */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
