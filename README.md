@@ -4,6 +4,16 @@
 
 # OrbitConvert
 
+<p>
+  <img src="https://img.shields.io/badge/version-v0.0.1-38BDF8?style=flat-square" alt="Version v0.0.1" />
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows 10/11" />
+  <img src="https://img.shields.io/badge/Rust-1.100%2B-DEA584?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
+  <img src="https://img.shields.io/badge/Tauri-v2-FFC131?style=flat-square&logo=tauri&logoColor=black" alt="Tauri v2" />
+  <img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/FFmpeg-Powered-007808?style=flat-square&logo=ffmpeg&logoColor=white" alt="FFmpeg" />
+  <img src="https://img.shields.io/badge/license-MIT-10B981?style=flat-square" alt="MIT License" />
+</p>
+
 > **CTRL + SHIFT + Left Click** any file or folder on Windows Desktop or File Explorer to summon an **Obsidian Glass 2-tier radial conversion wheel** right around your cursor.
 
 <p align="center">

@@ -1,6 +1,6 @@
 [package]
 name = "orbit-convert"
-version = "0.1.0"
+version = "0.0.1"
 description = "OrbitConvert — Context-aware radial file converter for Windows"
 authors = ["OrbitConvert"]
 edition = "2021"

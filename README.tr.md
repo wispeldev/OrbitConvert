@@ -4,6 +4,16 @@
 
 # OrbitConvert
 
+<p>
+  <img src="https://img.shields.io/badge/sürüm-v0.0.1-38BDF8?style=flat-square" alt="Sürüm v0.0.1" />
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows 10/11" />
+  <img src="https://img.shields.io/badge/Rust-1.100%2B-DEA584?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
+  <img src="https://img.shields.io/badge/Tauri-v2-FFC131?style=flat-square&logo=tauri&logoColor=black" alt="Tauri v2" />
+  <img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/FFmpeg-Destekli-007808?style=flat-square&logo=ffmpeg&logoColor=white" alt="FFmpeg" />
+  <img src="https://img.shields.io/badge/lisans-MIT-10B981?style=flat-square" alt="MIT Lisansı" />
+</p>
+
 > Windows Masaüstü veya Dosya Gezgini'nde herhangi bir dosya ya da klasöre **`CTRL + SHIFT + Sol Tık`** yaparak imlecinizin etrafında **Obsidian Glass 2 katmanlı radyal dönüştürme menüsü** açın.
 
 <p align="center">
