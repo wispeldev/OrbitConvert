@@ -84,7 +84,7 @@ npm install
 # Run in development mode
 npm run tauri dev
 
-# Run backend unit & integration tests (27 tests)
+# Run backend unit & integration tests (28 tests)
 cargo test --manifest-path src-tauri/Cargo.toml
 
 # Build production Windows executable
@@ -92,6 +92,12 @@ npx tauri build --no-bundle
 ```
 
 > **Optional Live Desktop Recording:** Run `.\showcase\record_live_desktop.ps1` from PowerShell on your Windows desktop to capture a raw `gdigrab` screen recording of `orbit-convert.exe` in action.
+
+---
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for release notes and recent updates.
 
 ---
 

@@ -84,7 +84,7 @@ npm install
 # Geliştirme modunda çalıştır
 npm run tauri dev
 
-# Backend unit ve entegrasyon testlerini çalıştır (27 test)
+# Backend unit ve entegrasyon testlerini çalıştır (28 test)
 cargo test --manifest-path src-tauri/Cargo.toml
 
 # Production Windows çalıştırılabilir dosyasını derle
@@ -92,6 +92,12 @@ npx tauri build --no-bundle
 ```
 
 > **Opsiyonel Canlı Masaüstü Ekran Kaydı:** Kendi masaüstünüzde `orbit-convert.exe` çalışırken ham `gdigrab` ekran kaydı almak için PowerShell'den `.\showcase\record_live_desktop.ps1` betiğini çalıştırabilirsiniz.
+
+---
+
+## Değişiklik Günlüğü (Changelog)
+
+Sürüm notları ve son güncellemeler için [CHANGELOG.md](CHANGELOG.md) dosyasına bakabilirsiniz.
 
 ---
 
