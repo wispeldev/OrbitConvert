@@ -22,8 +22,9 @@
 
 ## Öne Çıkan Özellikler
 
-- **Sıfır Sürtünmeli Win32 Global Hook (`WH_MOUSE_LL`)** — Yalnızca Dosya Gezgini (`CabinetWClass`) ve Masaüstü (`Progman` / `WorkerW` / `SHELLDLL_DefView`) üzerinde `Ctrl + Shift + Sol Tık` yakalar; Windows Shell COM + UI Automation ile tekil dosya, klasör ve çoklu seçimleri algılar. Radyal menü dışına tıklandığı anda menüyü anında kapatır.
-- **2 Katmanlı Obsidian Glass Radyal Menü** — Ana formatlar için iç halka + grup dilimleri için dinamik dış alt halkalar (`Codec Değiştir`, `Sesi Ayır`, `Görsele Çevir`, `Boyut / Kalite`) ve 4 yerleşik tema (`ObsidianGlass`, `CyberpunkNeon`, `MinimalistMonochrome`, `WarmAcrylic`).
+- **Sıfır Sürtünmeli Win32 Global Hook (`WH_MOUSE_LL`)** — Ayarlanabilir kısayolunuzla (varsayılan `Ctrl + Shift + Sol Tık`, veya `Ctrl+Alt+Tık` / `Orta Tık`) Dosya Gezgini (`CabinetWClass`) ve Masaüstü (`Progman` / `WorkerW` / `SHELLDLL_DefView`) üzerinde tekil dosya, klasör ve çoklu seçimleri algılar. Radyal menü dışına tıklandığı anda menüyü anında kapatır.
+- **2 Katmanlı Liquid Glass Radyal Menü** — Ultra şeffaf buzlu cam iç halka + dinamik dış alt halkalar (`Codec Değiştir`, `Sesi Ayır`, `Görsele Çevir`, `Boyut / Kalite`), Windows 11 native DWM Acrylic arka plan ve 6 yerleşik tema (`Liquid Glass`, `Frosted Light`, `Obsidian Glass`, `Cyberpunk Neon`, `Minimalist Monochrome`, `Warm Acrylic`).
+- **Otomatik Sistem Dili (`TR` / `EN`)** — Windows sistem diline göre otomatik geçer veya Ayarlar'dan tek tıkla değiştirilir.
 - **Hibrit Etkileşim** — Oyunlardaki çarklar gibi basılı tutup dilime sürükleyip bırakın (`>180ms`) veya kısa tıklayıp (`<180ms`) alt halkalarda rahatça gezinin.
 - **Modüler 8 Dönüştürücü Motoru** — Genişletilebilir `Converter` async trait ve `ConverterRegistry` mimarisi. Saf Rust + Windows Native API'leri (WinRT `Windows.Data.Pdf`, WIC, Edge Headless) ve opsiyonel FFmpeg/Office/7-Zip desteği.
 - **Akıllı Araç Algılama** — Sistemde kurulu harici araçları açılışta tarar; kurulu olmayan araçlara bağlı seçenekleri ayara göre pasif (ipuçlu) veya gizli gösterir.

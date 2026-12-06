@@ -22,8 +22,9 @@
 
 ## Highlights
 
-- **Zero-Friction Win32 Global Hook (`WH_MOUSE_LL`)** — Intercepts `Ctrl + Shift + Left Click` exclusively over File Explorer (`CabinetWClass`) and the Windows Desktop (`Progman` / `WorkerW` / `SHELLDLL_DefView`), resolving single files, folders, and active multi-selections via Windows Shell COM + UI Automation. Clicking anywhere outside the radial wheel dismisses it immediately.
-- **2-Tier Obsidian Glass Radial Menu** — Inner ring for primary formats + dynamic outer sub-arcs (`Change Codec`, `Extract Audio`, `To Image`, `Size / Quality`) rendered with category-accented glassmorphism across 4 built-in themes (`ObsidianGlass`, `CyberpunkNeon`, `MinimalistMonochrome`, `WarmAcrylic`).
+- **Zero-Friction Win32 Global Hook (`WH_MOUSE_LL`)** — Intercepts your configurable shortcut (`Ctrl + Shift + Left Click` by default, or `Ctrl+Alt+Click` / `Middle Click`) over File Explorer (`CabinetWClass`) and the Windows Desktop (`Progman` / `WorkerW` / `SHELLDLL_DefView`), resolving single files, folders, and active multi-selections via Windows Shell COM + UI Automation. Clicking anywhere outside the radial wheel dismisses it immediately.
+- **2-Tier Liquid Glass Radial Menu** — Ultra-translucent frosted glass inner ring + dynamic outer sub-arcs (`Change Codec`, `Extract Audio`, `To Image`, `Size / Quality`) with native Windows 11 DWM Acrylic backdrop and 6 built-in themes (`Liquid Glass`, `Frosted Light`, `Obsidian Glass`, `Cyberpunk Neon`, `Minimalist Monochrome`, `Warm Acrylic`).
+- **Auto System Language (`EN` / `TR`)** — Automatically matches your Windows UI language or switches anytime from Settings.
 - **Hybrid Interaction** — Hold & drag onto any slice and release (`>180ms`) for gaming-wheel speed, or short-click (`<180ms`) to keep the wheel open and browse sub-arcs comfortably.
 - **Modular 8-Engine Converter Architecture** — Clean `Converter` async trait & `ConverterRegistry`. Built with Pure Rust + Windows Native APIs (WinRT `Windows.Data.Pdf`, WIC, Edge Headless) and optional FFmpeg/Office/7-Zip acceleration.
 - **Smart Missing-Tool Detection** — Automatically scans installed CLI/desktop tools at startup and hides or dims unavailable actions with helpful tooltips.

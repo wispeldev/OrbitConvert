@@ -2,7 +2,8 @@ pub mod hook;
 pub mod shell_detect;
 
 pub use hook::{
-    clamp_to_monitor_work_area, set_radial_overlay_bounds, start_mouse_hook, HookEvent,
+    clamp_to_monitor_work_area, set_radial_overlay_bounds, set_trigger_hotkey, start_mouse_hook,
+    HookEvent,
 };
 pub use shell_detect::{detect_files_at_cursor, is_explorer_or_desktop_window};
 

@@ -4,6 +4,7 @@ import type {
   RadialAction,
   SubAction,
 } from "../../types/converter";
+import { TEXTS, type ResolvedLang } from "../../utils/i18n";
 
 export const VIEWPORT_SIZE = 560;
 export const CENTER = VIEWPORT_SIZE / 2; // 280
@@ -241,7 +242,8 @@ function buildSubSliceList(
 
 export function buildWheelSlices(
   rawActions: RadialAction[],
-  missingToolBehavior: MissingToolBehavior
+  missingToolBehavior: MissingToolBehavior,
+  lang: ResolvedLang = "tr"
 ): WheelInnerSlice[] {
   const filtered = filterActionsForBehavior(rawActions, missingToolBehavior);
   if (filtered.length === 0) return [];
@@ -308,7 +310,7 @@ export function buildWheelSlices(
 
     const overflowAction: RadialAction = {
       id: "__overflow__",
-      label: "Diğer ▸",
+      label: TEXTS[lang].moreLabel,
       icon: "more",
       targetExt: null,
       category: filtered[0]?.category ?? "unknown",
@@ -316,7 +318,7 @@ export function buildWheelSlices(
       isPrimary: false,
       requiresTool: null,
       available: overflowSubEntries.some((item) => item.sub.available),
-      hint: "Diğer dönüşüm seçenekleri",
+      hint: TEXTS[lang].moreHint,
       subActions: overflowSubEntries.map((e) => e.sub),
     };
 

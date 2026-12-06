@@ -140,12 +140,17 @@
 [data-theme="liquidGlassLight"] .radial-slice-border,
 [data-theme="liquidGlass"] .radial-sub-border,
 [data-theme="liquidGlassLight"] .radial-sub-border {
-  stroke-width: 1.15;
+  stroke-width: 1.25;
 }
 
 [data-theme="liquidGlass"] .radial-hub-ring,
 [data-theme="liquidGlassLight"] .radial-hub-ring {
-  stroke-width: 1.75;
+  stroke-width: 1.9;
+}
+
+[data-theme="liquidGlass"] .radial-root,
+[data-theme="liquidGlassLight"] .radial-root {
+  filter: drop-shadow(0 16px 36px rgba(0, 0, 0, 0.35));
 }
 
 .radial-chevron path {

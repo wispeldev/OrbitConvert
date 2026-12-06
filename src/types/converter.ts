@@ -65,6 +65,7 @@ export interface RadialMenuPayload {
   theme: ThemeId;
   missingToolBehavior: MissingToolBehavior;
   soundEnabled: boolean;
+  language?: string;
 }
 
 export interface ConvertOptions {

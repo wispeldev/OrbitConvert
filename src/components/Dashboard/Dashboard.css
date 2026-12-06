@@ -690,6 +690,37 @@
   animation: spin 900ms linear infinite;
 }
 
+.dash-card-sub {
+  font-size: 12px;
+  color: var(--oc-text-muted);
+  margin-bottom: 10px;
+}
+
+.oc-select {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--oc-border);
+  background: var(--oc-surface-elevated);
+  color: var(--oc-text);
+  font-size: 13px;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.oc-select:hover,
+.oc-select:focus {
+  border-color: var(--oc-accent);
+  background: var(--oc-surface-hover);
+}
+
+.oc-select option {
+  background: #141925;
+  color: #f8fafc;
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);

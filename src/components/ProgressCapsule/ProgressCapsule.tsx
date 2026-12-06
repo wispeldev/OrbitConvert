@@ -4,30 +4,20 @@ import { listen } from "@tauri-apps/api/event";
 import { Check, FolderOpen, X, AlertCircle } from "lucide-react";
 import type {
   AppConfig,
-  ProgressStatus,
   ProgressUpdate,
   ThemeId,
 } from "../../types/converter";
+import {
+  formatStatusBadge,
+  localizeActionLabel,
+  resolveLanguage,
+  TEXTS,
+} from "../../utils/i18n";
 import "./ProgressCapsule.css";
 
 function basename(filePath: string): string {
   const parts = filePath.split(/[/\\]/);
   return parts[parts.length - 1] || filePath;
-}
-
-function statusBadgeLabel(status: ProgressStatus): string {
-  switch (status) {
-    case "queued":
-      return "Queued";
-    case "running":
-      return "Running";
-    case "completed":
-      return "Completed";
-    case "failed":
-      return "Failed";
-    case "cancelled":
-      return "Cancelled";
-  }
 }
 
 const RING_SIZE = 54;
@@ -52,7 +42,8 @@ export function ProgressCapsule({
   const [progress, setProgress] = useState<ProgressUpdate | null>(
     demoProgress ?? null
   );
-  const [theme, setTheme] = useState<ThemeId>(demoTheme ?? "obsidianGlass");
+  const [theme, setTheme] = useState<ThemeId>(demoTheme ?? "liquidGlass");
+  const [languagePref, setLanguagePref] = useState<string>("auto");
   const [isHovered, setIsHovered] = useState(false);
 
   const remainingMsRef = useRef<number>(5000);
@@ -81,6 +72,7 @@ export function ProgressCapsule({
     invoke<AppConfig>("get_config")
       .then((cfg) => {
         if (cfg?.theme) setTheme(cfg.theme);
+        if (cfg?.language) setLanguagePref(cfg.language);
       })
       .catch(() => {});
 
@@ -109,6 +101,9 @@ export function ProgressCapsule({
       const u2 = await listen<AppConfig>("config://updated", (event) => {
         if (event.payload?.theme) {
           setTheme(event.payload.theme);
+        }
+        if (event.payload?.language) {
+          setLanguagePref(event.payload.language);
         }
       });
       if (disposed) {
@@ -184,6 +179,10 @@ export function ProgressCapsule({
       ? `${progress.fileIndex + 1}/${progress.totalFiles}`
       : null;
 
+  const lang = resolveLanguage(languagePref);
+  const tr = TEXTS[lang];
+  const localizedAction = localizeActionLabel(progress.actionLabel, lang);
+
   return (
     <div
       className="capsule-shell"
@@ -238,13 +237,13 @@ export function ProgressCapsule({
               {fileName}
             </span>
             <span className={`capsule-badge is-${progress.status}`}>
-              {statusBadgeLabel(progress.status)}
+              {formatStatusBadge(progress.status, lang)}
             </span>
           </div>
 
           <div className="capsule-sub-row">
-            <span className="capsule-action" title={progress.actionLabel}>
-              {progress.actionLabel}
+            <span className="capsule-action" title={localizedAction}>
+              {localizedAction}
             </span>
             {multiLabel && <span className="capsule-multi">{multiLabel}</span>}
           </div>
@@ -257,7 +256,7 @@ export function ProgressCapsule({
                 onClick={handleReveal}
               >
                 <FolderOpen size={13} />
-                <span>Klasörde Göster</span>
+                <span>{tr.revealFolder}</span>
               </button>
             </div>
           ) : progress.status === "failed" && progress.message ? (
@@ -274,7 +273,7 @@ export function ProgressCapsule({
         <button
           type="button"
           className="capsule-close-btn"
-          aria-label="Kapat"
+          aria-label={tr.closeLabel}
           onClick={() => void dismissCapsule()}
         >
           <X size={14} />

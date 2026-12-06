@@ -7,11 +7,13 @@ use windows::Win32::Foundation::{LPARAM, LRESULT, POINT, WPARAM};
 use windows::Win32::Graphics::Gdi::{
     GetMonitorInfoW, MonitorFromPoint, MONITORINFO, MONITOR_DEFAULTTONEAREST,
 };
-use windows::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_CONTROL, VK_SHIFT};
+use windows::Win32::UI::Input::KeyboardAndMouse::{
+    GetAsyncKeyState, VK_CONTROL, VK_MENU, VK_SHIFT,
+};
 use windows::Win32::UI::WindowsAndMessaging::{
     CallNextHookEx, DispatchMessageW, GetMessageW, SetWindowsHookExW, TranslateMessage,
     UnhookWindowsHookEx, HC_ACTION, MSG, MSLLHOOKSTRUCT, WH_MOUSE_LL, WM_LBUTTONDOWN,
-    WM_LBUTTONUP, WM_MBUTTONDOWN, WM_RBUTTONDOWN,
+    WM_LBUTTONUP, WM_MBUTTONDOWN, WM_MBUTTONUP, WM_RBUTTONDOWN,
 };
 
 use super::shell_detect::{detect_files_at_cursor, is_explorer_or_desktop_window};
@@ -49,11 +51,62 @@ impl RadialRect {
     }
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct TriggerBinding {
+    pub ctrl: bool,
+    pub shift: bool,
+    pub alt: bool,
+    pub middle_button: bool,
+}
+
+impl Default for TriggerBinding {
+    fn default() -> Self {
+        Self {
+            ctrl: true,
+            shift: true,
+            alt: false,
+            middle_button: false,
+        }
+    }
+}
+
+impl TriggerBinding {
+    pub fn parse(spec: &str) -> Self {
+        let lower = spec.to_ascii_lowercase();
+        let ctrl = lower.contains("ctrl");
+        let shift = lower.contains("shift");
+        let alt = lower.contains("alt");
+        let middle_button = lower.contains("middle");
+        if !middle_button && !ctrl && !shift && !alt {
+            return Self::default();
+        }
+        Self {
+            ctrl,
+            shift,
+            alt,
+            middle_button,
+        }
+    }
+
+    fn modifiers_match(&self) -> bool {
+        let ctrl_down = unsafe { GetAsyncKeyState(VK_CONTROL.0 as i32) } < 0;
+        let shift_down = unsafe { GetAsyncKeyState(VK_SHIFT.0 as i32) } < 0;
+        let alt_down = unsafe { GetAsyncKeyState(VK_MENU.0 as i32) } < 0;
+        (!self.ctrl || ctrl_down)
+            && (!self.shift || shift_down)
+            && (!self.alt || alt_down)
+            && (self.ctrl || !ctrl_down)
+            && (self.shift || !shift_down)
+            && (self.alt || !alt_down)
+    }
+}
+
 struct HookShared {
     tx: Mutex<UnboundedSender<HookEvent>>,
     enabled: Mutex<Arc<AtomicBool>>,
     radial_open: Mutex<Arc<AtomicBool>>,
     radial_rect: Mutex<Option<RadialRect>>,
+    trigger_binding: Mutex<TriggerBinding>,
     armed: AtomicBool,
     detect_tx: std_mpsc::Sender<(i32, i32)>,
 }
@@ -117,13 +170,6 @@ pub fn clamp_to_monitor_work_area(
     }
 }
 
-#[inline]
-fn is_ctrl_shift_pressed() -> bool {
-    let ctrl = unsafe { GetAsyncKeyState(VK_CONTROL.0 as i32) } < 0;
-    let shift = unsafe { GetAsyncKeyState(VK_SHIFT.0 as i32) } < 0;
-    ctrl && shift
-}
-
 unsafe extern "system" fn low_level_mouse_proc(
     n_code: i32,
     w_param: WPARAM,
@@ -138,6 +184,7 @@ unsafe extern "system" fn low_level_mouse_proc(
         && msg != WM_LBUTTONUP
         && msg != WM_RBUTTONDOWN
         && msg != WM_MBUTTONDOWN
+        && msg != WM_MBUTTONUP
     {
         return CallNextHookEx(None, n_code, w_param, l_param);
     }
@@ -147,15 +194,25 @@ unsafe extern "system" fn low_level_mouse_proc(
     };
 
     let info = &*(l_param.0 as *const MSLLHOOKSTRUCT);
+    let binding = shared
+        .trigger_binding
+        .lock()
+        .map(|g| *g)
+        .unwrap_or_default();
 
-    if msg == WM_LBUTTONDOWN {
+    let is_trigger_down = (binding.middle_button && msg == WM_MBUTTONDOWN)
+        || (!binding.middle_button && msg == WM_LBUTTONDOWN);
+    let is_trigger_up = (binding.middle_button && msg == WM_MBUTTONUP)
+        || (!binding.middle_button && msg == WM_LBUTTONUP);
+
+    if is_trigger_down {
         let is_enabled = shared
             .enabled
             .lock()
             .map(|guard| guard.load(Ordering::Relaxed))
             .unwrap_or(false);
 
-        if is_enabled && is_ctrl_shift_pressed() {
+        if is_enabled && binding.modifiers_match() {
             let hwnd = windows::Win32::UI::WindowsAndMessaging::WindowFromPoint(info.pt);
             if is_explorer_or_desktop_window(hwnd) {
                 shared.armed.store(true, Ordering::SeqCst);
@@ -194,7 +251,7 @@ unsafe extern "system" fn low_level_mouse_proc(
                 }
             }
         }
-    } else if msg == WM_LBUTTONUP && shared.armed.swap(false, Ordering::SeqCst) {
+    } else if is_trigger_up && shared.armed.swap(false, Ordering::SeqCst) {
         if let Ok(tx) = shared.tx.lock() {
             let _ = tx.send(HookEvent::RadialMouseUp {
                 cursor_x: info.pt.x,
@@ -204,6 +261,15 @@ unsafe extern "system" fn low_level_mouse_proc(
     }
 
     CallNextHookEx(None, n_code, w_param, l_param)
+}
+
+/// Update the active trigger shortcut binding (e.g., "Ctrl+Shift+LeftClick", "Ctrl+Alt+LeftClick", "MiddleClick").
+pub fn set_trigger_hotkey(hotkey: &str) {
+    if let Some(shared) = HOOK_SHARED.get() {
+        if let Ok(mut guard) = shared.trigger_binding.lock() {
+            *guard = TriggerBinding::parse(hotkey);
+        }
+    }
 }
 
 /// Update the active screen bounding rectangle of the radial overlay window so outside clicks dismiss immediately.
@@ -248,6 +314,7 @@ pub fn start_mouse_hook(
         enabled: Mutex::new(enabled),
         radial_open: Mutex::new(radial_open),
         radial_rect: Mutex::new(None),
+        trigger_binding: Mutex::new(TriggerBinding::default()),
         armed: AtomicBool::new(false),
         detect_tx,
     });
@@ -367,5 +434,36 @@ mod tests {
         let (x, y) = clamp_to_monitor_work_area(100, 100, 560, 560);
         assert!(x > -100_000 && x < 100_000);
         assert!(y > -100_000 && y < 100_000);
+    }
+
+    #[test]
+    fn trigger_binding_parses_presets_cleanly() {
+        assert_eq!(
+            TriggerBinding::parse("Ctrl+Shift+LeftClick"),
+            TriggerBinding {
+                ctrl: true,
+                shift: true,
+                alt: false,
+                middle_button: false,
+            }
+        );
+        assert_eq!(
+            TriggerBinding::parse("Ctrl+Alt+LeftClick"),
+            TriggerBinding {
+                ctrl: true,
+                shift: false,
+                alt: true,
+                middle_button: false,
+            }
+        );
+        assert_eq!(
+            TriggerBinding::parse("MiddleClick"),
+            TriggerBinding {
+                ctrl: false,
+                shift: false,
+                alt: false,
+                middle_button: true,
+            }
+        );
     }
 }

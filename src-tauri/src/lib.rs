@@ -57,7 +57,28 @@ struct RadialMouseUpPayload {
     cursor_y: i32,
 }
 
-fn apply_apple_glass_backdrop(win: &WebviewWindow, theme: ThemeId) {
+fn is_turkish_locale(pref: &str) -> bool {
+    match pref.trim().to_ascii_lowercase().as_str() {
+        "tr" => true,
+        "en" => false,
+        _ => {
+            #[cfg(windows)]
+            {
+                use windows::Win32::Globalization::GetUserDefaultUILanguage;
+                let lang_id = unsafe { GetUserDefaultUILanguage() };
+                (lang_id & 0x03FF) == 0x001F
+            }
+            #[cfg(not(windows))]
+            {
+                std::env::var("LANG")
+                    .map(|v| v.to_ascii_lowercase().starts_with("tr"))
+                    .unwrap_or(false)
+            }
+        }
+    }
+}
+
+fn apply_liquid_glass_backdrop(win: &WebviewWindow, theme: ThemeId) {
     #[cfg(windows)]
     {
         use windows::Win32::Graphics::Dwm::{
@@ -197,10 +218,16 @@ async fn open_radial_for_files(
     }
 
     let state = app.state::<AppState>();
+    let cfg = state.config.read().await.clone();
     let paths: Vec<PathBuf> = files.iter().map(PathBuf::from).collect();
 
+    let is_tr = is_turkish_locale(&cfg.language);
     let display_name = if paths.len() > 1 {
-        format!("{} dosya", paths.len())
+        if is_tr {
+            format!("{} dosya", paths.len())
+        } else {
+            format!("{} files", paths.len())
+        }
     } else {
         paths[0]
             .file_name()
@@ -221,7 +248,6 @@ async fn open_radial_for_files(
     .unwrap_or(0);
 
     let category = FileCategory::classify_paths(&paths);
-    let cfg = state.config.read().await.clone();
     let tools = state.tools.read().await.clone();
     let actions = state.registry.actions_for_paths(&paths, &tools);
 
@@ -258,6 +284,7 @@ async fn open_radial_for_files(
         theme: cfg.theme,
         missing_tool_behavior: cfg.missing_tool_behavior,
         sound_enabled: cfg.sound_enabled,
+        language: cfg.language,
     };
 
     win_hook::set_radial_overlay_bounds(Some((window_x, window_y, win_w, win_h)));
@@ -399,12 +426,13 @@ async fn apply_and_save_config(
     state
         .hook_enabled
         .store(new_config.enable_explorer_hook, Ordering::Relaxed);
+    win_hook::set_trigger_hotkey(&new_config.trigger_hotkey);
 
     config::save_config(app, &new_config)?;
     *state.config.write().await = new_config.clone();
 
     if let Some(dash) = app.get_webview_window("settings-dashboard") {
-        apply_apple_glass_backdrop(&dash, new_config.theme);
+        apply_liquid_glass_backdrop(&dash, new_config.theme);
     }
 
     let _ = app.emit("config://updated", &new_config);
@@ -815,12 +843,37 @@ async fn start_conversion(
     Ok(job_id_ret)
 }
 
-fn setup_tray(app: &tauri::App) -> tauri::Result<()> {
-    let item_settings =
-        MenuItem::with_id(app, "settings", "Ayarlar & Geçmiş", true, None::<&str>)?;
-    let item_test =
-        MenuItem::with_id(app, "test-radial", "Test Radyal Menü", true, None::<&str>)?;
-    let item_quit = MenuItem::with_id(app, "quit", "Çıkış", true, None::<&str>)?;
+fn setup_tray(app: &tauri::App, language: &str) -> tauri::Result<()> {
+    let is_tr = is_turkish_locale(language);
+    let item_settings = MenuItem::with_id(
+        app,
+        "settings",
+        if is_tr {
+            "Ayarlar & Geçmiş"
+        } else {
+            "Settings & History"
+        },
+        true,
+        None::<&str>,
+    )?;
+    let item_test = MenuItem::with_id(
+        app,
+        "test-radial",
+        if is_tr {
+            "Test Radyal Menü"
+        } else {
+            "Test Radial Menu"
+        },
+        true,
+        None::<&str>,
+    )?;
+    let item_quit = MenuItem::with_id(
+        app,
+        "quit",
+        if is_tr { "Çıkış" } else { "Quit" },
+        true,
+        None::<&str>,
+    )?;
 
     let menu = Menu::with_items(app, &[&item_settings, &item_test, &item_quit])?;
 
@@ -932,6 +985,8 @@ pub fn run() {
             let loaded_history = config::load_history(&handle);
             let initial_theme = loaded_config.theme;
             let initial_autostart = loaded_config.autostart;
+            let initial_language = loaded_config.language.clone();
+            let initial_hotkey = loaded_config.trigger_hotkey.clone();
             let hook_enabled = Arc::new(AtomicBool::new(loaded_config.enable_explorer_hook));
             let radial_open = Arc::new(AtomicBool::new(false));
 
@@ -951,14 +1006,14 @@ pub fn run() {
             });
 
             app.manage(state);
-            setup_tray(app)?;
+            setup_tray(app, &initial_language)?;
 
             if initial_autostart {
                 let _ = config::set_autostart(true);
             }
 
             if let Some(dash) = handle.get_webview_window("settings-dashboard") {
-                apply_apple_glass_backdrop(&dash, initial_theme);
+                apply_liquid_glass_backdrop(&dash, initial_theme);
             }
 
             if !std::env::args().any(|a| a == "--minimized") {
@@ -970,6 +1025,8 @@ pub fn run() {
                 win_hook::hook::start_mouse_hook(hook_tx, hook_enabled, radial_open)
             {
                 eprintln!("Warning: failed to start Windows mouse hook: {err}");
+            } else {
+                win_hook::set_trigger_hotkey(&initial_hotkey);
             }
 
             let hook_app = handle.clone();

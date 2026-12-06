@@ -137,6 +137,7 @@ pub struct RadialMenuPayload {
     pub theme: ThemeId,
     pub missing_tool_behavior: MissingToolBehavior,
     pub sound_enabled: bool,
+    pub language: String,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -303,7 +304,7 @@ impl Default for AppConfig {
             max_history_entries: 200,
             custom_tool_paths: HashMap::new(),
             default_quality: 85,
-            language: "en".to_string(),
+            language: "auto".to_string(),
         }
     }
 }

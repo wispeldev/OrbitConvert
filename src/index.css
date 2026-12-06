@@ -1,83 +1,83 @@
 :root {
   color-scheme: dark;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  font-family: "Segoe UI Variable", "Segoe UI", "Inter", system-ui, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* Default Theme: Apple Liquid Glass (Dark / visionOS) */
-  --oc-surface: rgba(24, 28, 40, 0.56);
-  --oc-surface-elevated: rgba(36, 42, 60, 0.64);
-  --oc-surface-hover: rgba(54, 64, 90, 0.74);
-  --oc-surface-solid: rgba(20, 24, 35, 0.78);
+  /* Default Theme: Ultra-Translucent Liquid Glass (Dark) */
+  --oc-surface: rgba(18, 22, 34, 0.28);
+  --oc-surface-elevated: rgba(30, 38, 56, 0.36);
+  --oc-surface-hover: rgba(46, 58, 86, 0.48);
+  --oc-surface-solid: rgba(16, 20, 30, 0.56);
   --oc-surface-muted: rgba(255, 255, 255, 0.08);
-  --oc-border: rgba(255, 255, 255, 0.24);
-  --oc-border-strong: rgba(255, 255, 255, 0.46);
+  --oc-border: rgba(255, 255, 255, 0.34);
+  --oc-border-strong: rgba(255, 255, 255, 0.62);
   --oc-text: #f8fafc;
-  --oc-text-secondary: rgba(241, 245, 249, 0.78);
-  --oc-text-muted: rgba(203, 213, 225, 0.74);
-  --oc-blur: 32px;
-  --oc-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  --oc-ring-bg: rgba(24, 28, 40, 0.56);
-  --oc-ring-hover: rgba(48, 56, 78, 0.74);
-  --oc-ring-disabled: rgba(20, 24, 35, 0.36);
-  --oc-hub-bg: rgba(18, 22, 33, 0.68);
+  --oc-text-secondary: rgba(241, 245, 249, 0.84);
+  --oc-text-muted: rgba(203, 213, 225, 0.78);
+  --oc-blur: 36px;
+  --oc-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  --oc-ring-bg: rgba(16, 20, 32, 0.26);
+  --oc-ring-hover: rgba(44, 56, 84, 0.46);
+  --oc-ring-disabled: rgba(16, 20, 32, 0.16);
+  --oc-hub-bg: rgba(14, 18, 28, 0.4);
   --oc-accent: #38bdf8;
-  --oc-accent-glow: rgba(56, 189, 248, 0.4);
+  --oc-accent-glow: rgba(56, 189, 248, 0.42);
   --oc-success: #34d399;
   --oc-warning: #fbbf24;
   --oc-danger: #fb7185;
-  --oc-dashboard-bg: linear-gradient(145deg, rgba(16, 20, 32, 0.54) 0%, rgba(10, 14, 24, 0.62) 100%);
+  --oc-dashboard-bg: linear-gradient(145deg, rgba(12, 16, 26, 0.24) 0%, rgba(8, 12, 22, 0.32) 100%);
 }
 
 [data-theme="liquidGlass"] {
   color-scheme: dark;
-  --oc-surface: rgba(24, 28, 40, 0.56);
-  --oc-surface-elevated: rgba(36, 42, 60, 0.64);
-  --oc-surface-hover: rgba(54, 64, 90, 0.74);
-  --oc-surface-solid: rgba(20, 24, 35, 0.78);
+  --oc-surface: rgba(18, 22, 34, 0.28);
+  --oc-surface-elevated: rgba(30, 38, 56, 0.36);
+  --oc-surface-hover: rgba(46, 58, 86, 0.48);
+  --oc-surface-solid: rgba(16, 20, 30, 0.56);
   --oc-surface-muted: rgba(255, 255, 255, 0.08);
-  --oc-border: rgba(255, 255, 255, 0.24);
-  --oc-border-strong: rgba(255, 255, 255, 0.46);
+  --oc-border: rgba(255, 255, 255, 0.34);
+  --oc-border-strong: rgba(255, 255, 255, 0.62);
   --oc-text: #f8fafc;
-  --oc-text-secondary: rgba(241, 245, 249, 0.78);
-  --oc-text-muted: rgba(203, 213, 225, 0.74);
-  --oc-blur: 32px;
-  --oc-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  --oc-ring-bg: rgba(24, 28, 40, 0.56);
-  --oc-ring-hover: rgba(48, 56, 78, 0.74);
-  --oc-ring-disabled: rgba(20, 24, 35, 0.36);
-  --oc-hub-bg: rgba(18, 22, 33, 0.68);
+  --oc-text-secondary: rgba(241, 245, 249, 0.84);
+  --oc-text-muted: rgba(203, 213, 225, 0.78);
+  --oc-blur: 36px;
+  --oc-shadow: 0 24px 64px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  --oc-ring-bg: rgba(16, 20, 32, 0.26);
+  --oc-ring-hover: rgba(44, 56, 84, 0.46);
+  --oc-ring-disabled: rgba(16, 20, 32, 0.16);
+  --oc-hub-bg: rgba(14, 18, 28, 0.4);
   --oc-accent: #38bdf8;
-  --oc-accent-glow: rgba(56, 189, 248, 0.4);
-  --oc-dashboard-bg: linear-gradient(145deg, rgba(16, 20, 32, 0.54) 0%, rgba(10, 14, 24, 0.62) 100%);
+  --oc-accent-glow: rgba(56, 189, 248, 0.42);
+  --oc-dashboard-bg: linear-gradient(145deg, rgba(12, 16, 26, 0.24) 0%, rgba(8, 12, 22, 0.32) 100%);
 }
 
 [data-theme="liquidGlassLight"] {
   color-scheme: light;
-  --oc-surface: rgba(250, 252, 255, 0.64);
-  --oc-surface-elevated: rgba(255, 255, 255, 0.78);
-  --oc-surface-hover: rgba(255, 255, 255, 0.9);
-  --oc-surface-solid: rgba(244, 247, 252, 0.88);
-  --oc-surface-muted: rgba(15, 23, 42, 0.055);
-  --oc-border: rgba(255, 255, 255, 0.78);
-  --oc-border-strong: rgba(15, 23, 42, 0.22);
+  --oc-surface: rgba(255, 255, 255, 0.34);
+  --oc-surface-elevated: rgba(255, 255, 255, 0.5);
+  --oc-surface-hover: rgba(255, 255, 255, 0.68);
+  --oc-surface-solid: rgba(248, 250, 255, 0.68);
+  --oc-surface-muted: rgba(15, 23, 42, 0.06);
+  --oc-border: rgba(255, 255, 255, 0.86);
+  --oc-border-strong: rgba(15, 23, 42, 0.28);
   --oc-text: #0f172a;
-  --oc-text-secondary: rgba(15, 23, 42, 0.74);
-  --oc-text-muted: rgba(51, 65, 85, 0.72);
-  --oc-blur: 32px;
-  --oc-shadow: 0 22px 54px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.92);
-  --oc-ring-bg: rgba(248, 250, 252, 0.64);
-  --oc-ring-hover: rgba(255, 255, 255, 0.88);
-  --oc-ring-disabled: rgba(241, 245, 249, 0.42);
-  --oc-hub-bg: rgba(255, 255, 255, 0.78);
+  --oc-text-secondary: rgba(15, 23, 42, 0.78);
+  --oc-text-muted: rgba(51, 65, 85, 0.76);
+  --oc-blur: 36px;
+  --oc-shadow: 0 22px 54px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --oc-ring-bg: rgba(255, 255, 255, 0.3);
+  --oc-ring-hover: rgba(255, 255, 255, 0.62);
+  --oc-ring-disabled: rgba(241, 245, 249, 0.2);
+  --oc-hub-bg: rgba(255, 255, 255, 0.48);
   --oc-accent: #0284c7;
   --oc-accent-glow: rgba(2, 132, 199, 0.28);
   --oc-success: #059669;
   --oc-warning: #d97706;
   --oc-danger: #e11d48;
-  --oc-dashboard-bg: linear-gradient(145deg, rgba(242, 246, 252, 0.62) 0%, rgba(232, 238, 248, 0.68) 100%);
+  --oc-dashboard-bg: linear-gradient(145deg, rgba(242, 246, 252, 0.3) 0%, rgba(232, 240, 252, 0.36) 100%);
 }
 
 [data-theme="obsidianGlass"] {

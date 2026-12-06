@@ -541,7 +541,7 @@ pub(crate) fn wrap_html_document(title: &str, body_html: &str) -> String {
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{escaped_title}</title>
 <style>
-  body {{ font-family: "Segoe UI", system-ui, -apple-system, sans-serif; line-height: 1.65; color: #1f2937; max-width: 820px; margin: 2.5rem auto; padding: 0 1.5rem; }}
+  body {{ font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.65; color: #1f2937; max-width: 820px; margin: 2.5rem auto; padding: 0 1.5rem; }}
   h1, h2, h3 {{ color: #111827; margin-top: 1.6em; }}
   pre, code {{ font-family: Consolas, "Cascadia Code", monospace; background: #f3f4f6; border-radius: 4px; }}
   pre {{ padding: 1rem; overflow-x: auto; }}

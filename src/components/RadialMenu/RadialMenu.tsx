@@ -38,6 +38,12 @@ import {
   playSelectSound,
 } from "../../utils/sound";
 import {
+  localizeActionLabel,
+  localizeHint,
+  resolveLanguage,
+  TEXTS,
+} from "../../utils/i18n";
+import {
   buildWheelSlices,
   CATEGORY_ACCENTS,
   CENTER,
@@ -249,10 +255,23 @@ export function RadialMenu({
   const isTriggeringRef = useRef<boolean>(false);
   const svgRef = useRef<SVGSVGElement | null>(null);
 
+  const lang = resolveLanguage(payload?.language);
+  const tr = TEXTS[lang];
+
   const slices = useMemo(() => {
     if (!payload) return [];
-    return buildWheelSlices(payload.actions, payload.missingToolBehavior);
-  }, [payload]);
+    const localizedActions = payload.actions.map((a) => ({
+      ...a,
+      label: localizeActionLabel(a.label, lang),
+      hint: localizeHint(a.hint, a.requiresTool, lang),
+      subActions: a.subActions.map((sa) => ({
+        ...sa,
+        label: localizeActionLabel(sa.label, lang),
+        hint: localizeHint(sa.hint, sa.requiresTool, lang),
+      })),
+    }));
+    return buildWheelSlices(localizedActions, payload.missingToolBehavior, lang);
+  }, [payload, lang]);
 
   const activeParent = useMemo(() => {
     const key = pinnedParentKey ?? activeParentKey;
@@ -357,13 +376,14 @@ export function RadialMenu({
     (hint?: string | null, requiresTool?: string | null) => {
       const current = payloadRef.current;
       if (!current) return;
+      const curLang = resolveLanguage(current.language);
+      const curTr = TEXTS[curLang];
       const toolInfo = lookupToolDownload(requiresTool, hint);
-      const toolName = toolInfo?.name ?? requiresTool ?? "Gerekli araç";
+      const toolName =
+        toolInfo?.name ?? requiresTool ?? (curLang === "tr" ? "Gerekli araç" : "Required tool");
       setInstallNotice({
-        title: `${toolName} bilgisayarınızda yüklü değil`,
-        message:
-          hint ??
-          `${toolName} kurulu olmadığı için bu dönüşüm pasif. Aşağıdaki bağlantıdan yükleyip Ayarlar > Araç Durumu'ndan "Yeniden Tara" yapabilirsiniz.`,
+        title: curTr.installNotInstalled(toolName),
+        message: hint ?? curTr.installDefaultMsg(toolName),
         url: toolInfo?.url,
         winget: toolInfo?.winget,
       });
@@ -656,7 +676,7 @@ export function RadialMenu({
   const accent = CATEGORY_ACCENTS[payload.category] ?? "#38BDF8";
   const fileCount = payload.files.length;
   const defaultTitle =
-    fileCount > 1 ? `${fileCount} dosya` : payload.displayName;
+    fileCount > 1 ? tr.filesCount(fileCount) : payload.displayName;
   const defaultSubtitle = formatBytes(payload.totalSizeBytes);
 
   // Center Hub dynamic preview
@@ -671,11 +691,11 @@ export function RadialMenu({
     hubBadge = s.targetExt
       ? `.${s.targetExt.replace(/^\./, "").toUpperCase()}`
       : s.subActions.length > 0
-        ? `${s.subActions.length} seçenek`
+        ? tr.optionsCount(s.subActions.length)
         : null;
     if (!s.available) {
       hubUnavailable = true;
-      hubHint = s.hint ?? `${s.requiresTool ?? "Gerekli araç"} kurulu değil`;
+      hubHint = s.hint ?? localizeHint(null, s.requiresTool, lang);
     }
   } else if (hovered?.kind === "sub") {
     const sub = hovered.subSlice;
@@ -685,7 +705,7 @@ export function RadialMenu({
       : null;
     if (!sub.available) {
       hubUnavailable = true;
-      hubHint = sub.hint ?? `${sub.requiresTool ?? "Gerekli araç"} kurulu değil`;
+      hubHint = sub.hint ?? localizeHint(null, sub.requiresTool, lang);
     }
   }
 
@@ -717,14 +737,15 @@ export function RadialMenu({
               floodColor="rgba(0,0,0,0.58)"
             />
           </filter>
-          <radialGradient id="hub-radial-sheen" cx="50%" cy="28%" r="72%">
-            <stop offset="0%" stopColor="rgba(255,255,255,0.22)" />
+          <radialGradient id="hub-radial-sheen" cx="50%" cy="22%" r="76%">
+            <stop offset="0%" stopColor="rgba(255,255,255,0.3)" />
             <stop offset="100%" stopColor="rgba(255,255,255,0.0)" />
           </radialGradient>
           <linearGradient id="glass-specular-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="rgba(255,255,255,0.18)" />
-            <stop offset="48%" stopColor="rgba(255,255,255,0.03)" />
-            <stop offset="100%" stopColor="rgba(255,255,255,0.0)" />
+            <stop offset="0%" stopColor="rgba(255,255,255,0.32)" />
+            <stop offset="35%" stopColor="rgba(255,255,255,0.08)" />
+            <stop offset="75%" stopColor="rgba(255,255,255,0.0)" />
+            <stop offset="100%" stopColor="rgba(255,255,255,0.12)" />
           </linearGradient>
         </defs>
 
@@ -959,7 +980,7 @@ export function RadialMenu({
               type="button"
               className="radial-install-close"
               onClick={() => setInstallNotice(null)}
-              aria-label="Kapat"
+              aria-label={tr.closeLabel}
             >
               ×
             </button>
@@ -981,7 +1002,7 @@ export function RadialMenu({
                   );
                 }}
               >
-                İndirme Sayfasını Aç ↗
+                {tr.openDownloadPage}
               </button>
             )}
           </div>

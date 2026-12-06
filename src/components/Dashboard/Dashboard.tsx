@@ -7,7 +7,9 @@ import {
   CheckCircle2,
   Clock,
   FolderOpen,
+  Globe,
   History,
+  Keyboard,
   Orbit,
   RefreshCw,
   Save,
@@ -26,6 +28,7 @@ import type {
   ThemeId,
   ToolInfo,
 } from "../../types/converter";
+import { resolveLanguage, TEXTS, type ResolvedLang } from "../../utils/i18n";
 import { CATEGORY_ACCENTS, formatBytes } from "../RadialMenu/geometry";
 import "./Dashboard.css";
 
@@ -44,10 +47,19 @@ const DEFAULT_CONFIG: AppConfig = {
   maxHistoryEntries: 200,
   customToolPaths: {},
   defaultQuality: 85,
-  language: "tr",
+  language: "auto",
 };
 
-const THEME_OPTIONS: Array<{
+const HOTKEY_OPTIONS: Array<{ value: string; labelEn: string; labelTr: string }> = [
+  { value: "Ctrl+Shift+LeftClick", labelEn: "Ctrl + Shift + Left Click", labelTr: "Ctrl + Shift + Sol Tık" },
+  { value: "Ctrl+Alt+LeftClick", labelEn: "Ctrl + Alt + Left Click", labelTr: "Ctrl + Alt + Sol Tık" },
+  { value: "Alt+Shift+LeftClick", labelEn: "Alt + Shift + Left Click", labelTr: "Alt + Shift + Sol Tık" },
+  { value: "Ctrl+MiddleClick", labelEn: "Ctrl + Middle Click", labelTr: "Ctrl + Orta Tık" },
+  { value: "Shift+MiddleClick", labelEn: "Shift + Middle Click", labelTr: "Shift + Orta Tık" },
+  { value: "MiddleClick", labelEn: "Middle Click Only", labelTr: "Sadece Orta Tık" },
+];
+
+function getThemeOptions(lang: ResolvedLang): Array<{
   id: ThemeId;
   name: string;
   desc: string;
@@ -55,106 +67,163 @@ const THEME_OPTIONS: Array<{
   ring: string;
   accent: string;
   border: string;
-}> = [
-  {
-    id: "liquidGlass",
-    name: "Apple Liquid Glass",
-    desc: "visionOS / macOS tarzı yüksek saydamlık ve speküler cam",
-    bg: "linear-gradient(135deg, rgba(24,28,42,0.88) 0%, rgba(38,48,74,0.82) 100%)",
-    ring: "rgba(38, 46, 68, 0.65)",
-    accent: "#38BDF8",
-    border: "rgba(255, 255, 255, 0.36)",
-  },
-  {
-    id: "liquidGlassLight",
-    name: "Apple Frosted Light",
-    desc: "macOS açık buzlu cam ve beyaz rim yansıması",
-    bg: "linear-gradient(135deg, #e7eef8 0%, #f8fafc 100%)",
-    ring: "rgba(255, 255, 255, 0.85)",
-    accent: "#0284C7",
-    border: "rgba(15, 23, 42, 0.22)",
-  },
-  {
-    id: "obsidianGlass",
-    name: "Obsidian Glass",
-    desc: "Derin yarı saydam cam ve ayna kenarlar",
-    bg: "linear-gradient(135deg, #0d1017 0%, #171e2e 100%)",
-    ring: "rgba(18, 24, 38, 0.9)",
-    accent: "#38BDF8",
-    border: "rgba(255, 255, 255, 0.18)",
-  },
-  {
-    id: "cyberpunkNeon",
-    name: "Cyberpunk Neon",
-    desc: "Elektrik camgöbeği ve neon parıltı",
-    bg: "linear-gradient(135deg, #090617 0%, #1d0c3a 100%)",
-    ring: "rgba(18, 10, 42, 0.92)",
-    accent: "#00F5D4",
-    border: "rgba(0, 245, 212, 0.45)",
-  },
-  {
-    id: "minimalistMonochrome",
-    name: "Minimalist Monochrome",
-    desc: "Saf grafit kontrast ve sade tipografi",
-    bg: "linear-gradient(135deg, #16161a 0%, #242429 100%)",
-    ring: "rgba(32, 32, 37, 0.94)",
-    accent: "#E4E4E7",
-    border: "rgba(255, 255, 255, 0.24)",
-  },
-  {
-    id: "warmAcrylic",
-    name: "Warm Acrylic",
-    desc: "Sıcak kehribar ve füme akrilik doku",
-    bg: "linear-gradient(135deg, #1c1612 0%, #2c2018 100%)",
-    ring: "rgba(38, 29, 22, 0.92)",
-    accent: "#F59E0B",
-    border: "rgba(251, 191, 36, 0.3)",
-  },
-];
+}> {
+  const isTr = lang === "tr";
+  return [
+    {
+      id: "liquidGlass",
+      name: "Liquid Glass",
+      desc: isTr
+        ? "Ultra şeffaf buzlu cam ve speküler kenar yansıması"
+        : "Ultra-translucent frosted glass with specular rim",
+      bg: "linear-gradient(135deg, rgba(24,30,48,0.62) 0%, rgba(42,56,88,0.52) 100%)",
+      ring: "rgba(32, 42, 66, 0.42)",
+      accent: "#38BDF8",
+      border: "rgba(255, 255, 255, 0.45)",
+    },
+    {
+      id: "liquidGlassLight",
+      name: "Frosted Light",
+      desc: isTr
+        ? "Açık buzlu cam ve berrak beyaz ışık kırılımı"
+        : "Bright frosted glass with crisp light refraction",
+      bg: "linear-gradient(135deg, rgba(231,238,248,0.85) 0%, rgba(255,255,255,0.92) 100%)",
+      ring: "rgba(255, 255, 255, 0.72)",
+      accent: "#0284C7",
+      border: "rgba(15, 23, 42, 0.24)",
+    },
+    {
+      id: "obsidianGlass",
+      name: "Obsidian Glass",
+      desc: isTr
+        ? "Derin yarı saydam koyu cam ve ayna kenarlar"
+        : "Deep dark translucent glass with subtle edge sheen",
+      bg: "linear-gradient(135deg, #0d1017 0%, #171e2e 100%)",
+      ring: "rgba(18, 24, 38, 0.9)",
+      accent: "#38BDF8",
+      border: "rgba(255, 255, 255, 0.18)",
+    },
+    {
+      id: "cyberpunkNeon",
+      name: "Cyberpunk Neon",
+      desc: isTr
+        ? "Elektrik camgöbeği ve yüksek kontrastlı neon"
+        : "Electric cyan and high-contrast neon glow",
+      bg: "linear-gradient(135deg, #090617 0%, #1d0c3a 100%)",
+      ring: "rgba(18, 10, 42, 0.92)",
+      accent: "#00F5D4",
+      border: "rgba(0, 245, 212, 0.45)",
+    },
+    {
+      id: "minimalistMonochrome",
+      name: "Minimalist Monochrome",
+      desc: isTr
+        ? "Saf grafit kontrast ve sade tipografi"
+        : "Pure graphite contrast and minimal typography",
+      bg: "linear-gradient(135deg, #16161a 0%, #242429 100%)",
+      ring: "rgba(32, 32, 37, 0.94)",
+      accent: "#E4E4E7",
+      border: "rgba(255, 255, 255, 0.24)",
+    },
+    {
+      id: "warmAcrylic",
+      name: "Warm Acrylic",
+      desc: isTr
+        ? "Sıcak kehribar ve füme akrilik doku"
+        : "Warm amber and smoked acrylic tint",
+      bg: "linear-gradient(135deg, #1c1612 0%, #2c2018 100%)",
+      ring: "rgba(38, 29, 22, 0.92)",
+      accent: "#F59E0B",
+      border: "rgba(251, 191, 36, 0.3)",
+    },
+  ];
+}
 
-const OUTPUT_BEHAVIORS: Array<{
+function getOutputBehaviors(lang: ResolvedLang): Array<{
   id: OutputBehavior;
   title: string;
   desc: string;
-}> = [
-  {
-    id: "autoDedup",
-    title: "Otomatik Numaralandır",
-    desc: "Aynı dosya varsa dosya (1).ext şeklinde kaydeder",
-  },
-  {
-    id: "overwrite",
-    title: "Üzerine Yaz",
-    desc: "Mevcut hedef dosyayı doğrudan değiştirir",
-  },
-  {
-    id: "trashExisting",
-    title: "Eskiyi Çöp Kutusuna Taşı",
-    desc: "Önce eski dosyayı geri dönüşüm kutusuna gönderir",
-  },
-];
+}> {
+  if (lang === "tr") {
+    return [
+      {
+        id: "autoDedup",
+        title: "Otomatik Numaralandır",
+        desc: "Aynı dosya varsa dosya (1).ext şeklinde kaydeder",
+      },
+      {
+        id: "overwrite",
+        title: "Üzerine Yaz",
+        desc: "Mevcut hedef dosyayı doğrudan değiştirir",
+      },
+      {
+        id: "trashExisting",
+        title: "Eskiyi Çöp Kutusuna Taşı",
+        desc: "Önce eski dosyayı geri dönüşüm kutusuna gönderir",
+      },
+    ];
+  }
+  return [
+    {
+      id: "autoDedup",
+      title: "Auto Number",
+      desc: "Saves as filename (1).ext if target already exists",
+    },
+    {
+      id: "overwrite",
+      title: "Overwrite",
+      desc: "Replaces the existing target file directly",
+    },
+    {
+      id: "trashExisting",
+      title: "Trash Existing",
+      desc: "Moves existing target file to Recycle Bin first",
+    },
+  ];
+}
 
-const MISSING_TOOL_BEHAVIORS: Array<{
+function getMissingToolBehaviors(lang: ResolvedLang): Array<{
   id: MissingToolBehavior;
   title: string;
   desc: string;
-}> = [
-  {
-    id: "disableWithHint",
-    title: "İpucuyla Devre Dışı Bırak",
-    desc: "Dilimi soluk gösterir, üzerine gelince kurulum ipucu verir",
-  },
-  {
-    id: "hide",
-    title: "Gizle",
-    desc: "Aracı kurulu olmayan işlemleri çarktan gizler",
-  },
-  {
-    id: "promptInstall",
-    title: "Kurulum İpucu Göster",
-    desc: "Tıklandığında merkezde kurulum rehberini vurgular",
-  },
-];
+}> {
+  if (lang === "tr") {
+    return [
+      {
+        id: "disableWithHint",
+        title: "İpucuyla Devre Dışı Bırak",
+        desc: "Dilimi soluk gösterir, tıklanınca indirme linki sunar",
+      },
+      {
+        id: "hide",
+        title: "Gizle",
+        desc: "Aracı kurulu olmayan işlemleri çarktan gizler",
+      },
+      {
+        id: "promptInstall",
+        title: "Kurulum İpucu Göster",
+        desc: "Tıklandığında indirme bağlantısı ve komutu gösterir",
+      },
+    ];
+  }
+  return [
+    {
+      id: "disableWithHint",
+      title: "Disable with Hint",
+      desc: "Dims unavailable slices and shows download link on click",
+    },
+    {
+      id: "hide",
+      title: "Hide",
+      desc: "Hides actions whose required external tool is missing",
+    },
+    {
+      id: "promptInstall",
+      title: "Prompt Install",
+      desc: "Shows install guide and official download link when clicked",
+    },
+  ];
+}
 
 async function invokeSaveConfig(nextConfig: AppConfig): Promise<void> {
   try {
@@ -184,9 +253,9 @@ function basename(filePath: string): string {
   return parts[parts.length - 1] || filePath;
 }
 
-function formatTimestamp(iso: string): string {
+function formatTimestamp(iso: string, lang: ResolvedLang): string {
   try {
-    return new Intl.DateTimeFormat("tr-TR", {
+    return new Intl.DateTimeFormat(lang === "tr" ? "tr-TR" : "en-US", {
       day: "2-digit",
       month: "short",
       hour: "2-digit",
@@ -206,6 +275,12 @@ export function Dashboard() {
   const [isScanningTools, setIsScanningTools] = useState(false);
   const [isDemoLoading, setIsDemoLoading] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+
+  const lang = resolveLanguage(config.language);
+  const tr = TEXTS[lang];
+  const themeOptions = useMemo(() => getThemeOptions(lang), [lang]);
+  const outputBehaviors = useMemo(() => getOutputBehaviors(lang), [lang]);
+  const missingToolBehaviors = useMemo(() => getMissingToolBehaviors(lang), [lang]);
 
   const loadAll = useCallback(async () => {
     try {
@@ -272,9 +347,13 @@ export function Dashboard() {
     try {
       const detected = await invokeGetTools(true);
       setTools(detected);
-      setStatusMessage("Araç taraması tamamlandı.");
+      setStatusMessage(
+        lang === "tr" ? "Araç taraması tamamlandı." : "Tool scan complete."
+      );
     } catch {
-      setStatusMessage("Araç taraması çalıştırılamadı.");
+      setStatusMessage(
+        lang === "tr" ? "Araç taraması çalıştırılamadı." : "Tool scan failed."
+      );
     } finally {
       setIsScanningTools(false);
       window.setTimeout(() => setStatusMessage(null), 2400);
@@ -295,7 +374,11 @@ export function Dashboard() {
     try {
       await invoke("trigger_demo_radial");
     } catch {
-      setStatusMessage("Demo radyal menü başlatılamadı.");
+      setStatusMessage(
+        lang === "tr"
+          ? "Demo radyal menü başlatılamadı."
+          : "Failed to trigger demo radial menu."
+      );
       window.setTimeout(() => setStatusMessage(null), 2400);
     } finally {
       setIsDemoLoading(false);
@@ -330,6 +413,10 @@ export function Dashboard() {
   }, [tools]);
 
   const installedCount = toolList.filter((t) => t.installed).length;
+  const activeHotkeyLabel =
+    HOTKEY_OPTIONS.find((h) => h.value === config.triggerHotkey)?.[
+      lang === "tr" ? "labelTr" : "labelEn"
+    ] ?? config.triggerHotkey;
 
   return (
     <div className="dash-root" data-theme={config.theme}>
@@ -340,7 +427,7 @@ export function Dashboard() {
           </div>
           <div>
             <div className="dash-brand-name">OrbitConvert</div>
-            <div className="dash-brand-sub">Radyal Dosya Stüdyosu</div>
+            <div className="dash-brand-sub">{tr.brandSub}</div>
           </div>
         </div>
 
@@ -351,7 +438,7 @@ export function Dashboard() {
             onClick={() => setActiveTab("settings")}
           >
             <Settings size={16} />
-            <span>Ayarlar</span>
+            <span>{tr.tabSettings}</span>
           </button>
 
           <button
@@ -360,7 +447,7 @@ export function Dashboard() {
             onClick={() => setActiveTab("tools")}
           >
             <Wrench size={16} />
-            <span>Araç Durumu</span>
+            <span>{tr.tabTools}</span>
             {toolList.length > 0 && (
               <span className="dash-nav-pill">
                 {installedCount}/{toolList.length}
@@ -374,7 +461,7 @@ export function Dashboard() {
             onClick={() => setActiveTab("history")}
           >
             <History size={16} />
-            <span>Dönüşüm Geçmişi</span>
+            <span>{tr.tabHistory}</span>
             {history.length > 0 && (
               <span className="dash-nav-pill">{history.length}</span>
             )}
@@ -383,8 +470,8 @@ export function Dashboard() {
 
         <div className="dash-sidebar-footer">
           <div className="dash-hotkey-box">
-            <span className="dash-hotkey-label">Tetikleyici Kısayol</span>
-            <kbd className="dash-hotkey-kbd">{config.triggerHotkey}</kbd>
+            <span className="dash-hotkey-label">{tr.shortcutTitle}</span>
+            <kbd className="dash-hotkey-kbd">{activeHotkeyLabel}</kbd>
           </div>
           <button
             type="button"
@@ -393,7 +480,7 @@ export function Dashboard() {
             onClick={handleTestRadial}
           >
             <Sparkles size={15} />
-            <span>Radyal Menüyü Test Et</span>
+            <span>{tr.testRadial}</span>
           </button>
         </div>
       </aside>
@@ -403,17 +490,17 @@ export function Dashboard() {
           <div>
             <h1 className="dash-title">
               {activeTab === "settings"
-                ? "Genel Ayarlar"
+                ? tr.settingsTitle
                 : activeTab === "tools"
-                  ? "Harici Araç Durumu"
-                  : "Dönüşüm Geçmişi"}
+                  ? tr.toolsTitle
+                  : tr.historyTitle}
             </h1>
             <p className="dash-subtitle">
               {activeTab === "settings"
-                ? "Tema, çıktı davranışı, kalite ve sistem tetikleyicilerini yapılandırın."
+                ? tr.settingsSub
                 : activeTab === "tools"
-                  ? "FFmpeg, LibreOffice, Calibre, Pandoc ve yerleşik motorların durumu."
-                  : "Son yapılan dosya dönüşümleri, boyut kazanımları ve çıktı klasörleri."}
+                  ? tr.toolsSub
+                  : tr.historySub(history.length)}
             </p>
           </div>
 
@@ -431,10 +518,10 @@ export function Dashboard() {
                 <Save size={14} />
                 <span>
                   {saveState === "saving"
-                    ? "Kaydediliyor..."
+                    ? tr.savingBtn
                     : saveState === "saved"
-                      ? "Kaydedildi"
-                      : "Kaydet"}
+                      ? tr.savedMsg
+                      : tr.saveBtn}
                 </span>
               </button>
             )}
@@ -450,7 +537,7 @@ export function Dashboard() {
                   size={14}
                   className={isScanningTools ? "spin" : ""}
                 />
-                <span>{isScanningTools ? "Taranıyor..." : "Yeniden Tara"}</span>
+                <span>{isScanningTools ? tr.rescanningBtn : tr.rescanBtn}</span>
               </button>
             )}
 
@@ -462,7 +549,7 @@ export function Dashboard() {
                 onClick={() => void handleClearHistory()}
               >
                 <Trash2 size={14} />
-                <span>Geçmişi Temizle</span>
+                <span>{tr.clearHistory}</span>
               </button>
             )}
           </div>
@@ -471,14 +558,67 @@ export function Dashboard() {
         <div className="dash-content">
           {activeTab === "settings" && (
             <div className="settings-stack">
+              {/* Language & Trigger Shortcut */}
+              <div className="dash-two-col">
+                <section className="dash-card">
+                  <div className="dash-card-head">
+                    <h2>
+                      <Globe size={14} className="inline-icon" />
+                      {tr.languageTitle}
+                    </h2>
+                  </div>
+                  <p className="dash-card-sub">{tr.languageSub}</p>
+                  <select
+                    className="oc-select"
+                    value={config.language}
+                    onChange={(e) =>
+                      void persistConfig({ ...config, language: e.target.value })
+                    }
+                  >
+                    <option value="auto">{tr.langAuto}</option>
+                    <option value="en">{tr.langEn}</option>
+                    <option value="tr">{tr.langTr}</option>
+                  </select>
+                </section>
+
+                <section className="dash-card">
+                  <div className="dash-card-head">
+                    <h2>
+                      <Keyboard size={14} className="inline-icon" />
+                      {tr.shortcutTitle}
+                    </h2>
+                  </div>
+                  <p className="dash-card-sub">{tr.shortcutSub}</p>
+                  <select
+                    className="oc-select"
+                    value={config.triggerHotkey}
+                    onChange={(e) =>
+                      void persistConfig({
+                        ...config,
+                        triggerHotkey: e.target.value,
+                      })
+                    }
+                  >
+                    {HOTKEY_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {lang === "tr" ? opt.labelTr : opt.labelEn}
+                      </option>
+                    ))}
+                  </select>
+                </section>
+              </div>
+
               {/* Theme Selector */}
               <section className="dash-card">
                 <div className="dash-card-head">
-                  <h2>Görünüm Teması</h2>
-                  <span className="dash-card-badge">Canlı Önizleme</span>
+                  <h2>{tr.themeTitle}</h2>
+                  <span className="dash-card-badge">
+                    {lang === "tr" ? "Canlı Önizleme" : "Live Preview"}
+                  </span>
                 </div>
+                <p className="dash-card-sub">{tr.themeSub}</p>
                 <div className="theme-grid">
-                  {THEME_OPTIONS.map((t) => {
+                  {themeOptions.map((t) => {
                     const selected = config.theme === t.id;
                     return (
                       <button
@@ -524,10 +664,10 @@ export function Dashboard() {
               <div className="dash-two-col">
                 <section className="dash-card">
                   <div className="dash-card-head">
-                    <h2>Çıktı Dosya Davranışı</h2>
+                    <h2>{tr.outputTitle}</h2>
                   </div>
                   <div className="radio-list">
-                    {OUTPUT_BEHAVIORS.map((item) => (
+                    {outputBehaviors.map((item) => (
                       <label
                         key={item.id}
                         className={`radio-row ${config.outputBehavior === item.id ? "is-selected" : ""}`}
@@ -554,10 +694,10 @@ export function Dashboard() {
 
                 <section className="dash-card">
                   <div className="dash-card-head">
-                    <h2>Eksik Araç Davranışı</h2>
+                    <h2>{tr.missingToolTitle}</h2>
                   </div>
                   <div className="radio-list">
-                    {MISSING_TOOL_BEHAVIORS.map((item) => (
+                    {missingToolBehaviors.map((item) => (
                       <label
                         key={item.id}
                         className={`radio-row ${config.missingToolBehavior === item.id ? "is-selected" : ""}`}
@@ -586,15 +726,13 @@ export function Dashboard() {
               {/* Quality & Toggles */}
               <section className="dash-card">
                 <div className="dash-card-head">
-                  <h2>Kalite & Sistem Tercihleri</h2>
+                  <h2>{tr.generalTitle}</h2>
                 </div>
 
                 <div className="quality-row">
                   <div className="quality-label-group">
-                    <span className="toggle-title">Varsayılan Kalite</span>
-                    <span className="toggle-desc">
-                      Görsel ve medya sıkıştırmada kullanılan hedef kalite seviyesi
-                    </span>
+                    <span className="toggle-title">{tr.qualityTitle}</span>
+                    <span className="toggle-desc">{tr.qualitySub}</span>
                   </div>
                   <div className="quality-control">
                     <input
@@ -622,7 +760,11 @@ export function Dashboard() {
                         })
                       }
                     />
-                    <span className="quality-value">%{config.defaultQuality}</span>
+                    <span className="quality-value">
+                      {lang === "tr"
+                        ? `%${config.defaultQuality}`
+                        : `${config.defaultQuality}%`}
+                    </span>
                   </div>
                 </div>
 
@@ -631,11 +773,9 @@ export function Dashboard() {
                     <div>
                       <div className="toggle-title">
                         <Volume2 size={14} className="inline-icon" />
-                        Ses Efektleri
+                        {tr.soundLabel}
                       </div>
-                      <div className="toggle-desc">
-                        Radyal menü açılış, gezinme ve seçim ses geri bildirimleri
-                      </div>
+                      <div className="toggle-desc">{tr.soundDesc}</div>
                     </div>
                     <input
                       type="checkbox"
@@ -652,12 +792,8 @@ export function Dashboard() {
 
                   <label className="toggle-row">
                     <div>
-                      <div className="toggle-title">
-                        Windows Gezgini Kancası
-                      </div>
-                      <div className="toggle-desc">
-                        Dosya veya klasör üzerinde Ctrl+Shift+Sol Tık ile radyal çarkı açar
-                      </div>
+                      <div className="toggle-title">{tr.hookLabel}</div>
+                      <div className="toggle-desc">{tr.hookDesc}</div>
                     </div>
                     <input
                       type="checkbox"
@@ -674,12 +810,8 @@ export function Dashboard() {
 
                   <label className="toggle-row">
                     <div>
-                      <div className="toggle-title">
-                        Otomatik Başlatma (Autostart)
-                      </div>
-                      <div className="toggle-desc">
-                        Oturum açıldığında OrbitConvert sistem tepsisinde hazır başlar
-                      </div>
+                      <div className="toggle-title">{tr.autostartLabel}</div>
+                      <div className="toggle-desc">{tr.autostartDesc}</div>
                     </div>
                     <input
                       type="checkbox"
@@ -689,6 +821,24 @@ export function Dashboard() {
                         void persistConfig({
                           ...config,
                           autostart: e.target.checked,
+                        })
+                      }
+                    />
+                  </label>
+
+                  <label className="toggle-row">
+                    <div>
+                      <div className="toggle-title">{tr.deleteSrcLabel}</div>
+                      <div className="toggle-desc">{tr.deleteSrcDesc}</div>
+                    </div>
+                    <input
+                      type="checkbox"
+                      className="oc-switch"
+                      checked={config.deleteSourceAfterSuccess}
+                      onChange={(e) =>
+                        void persistConfig({
+                          ...config,
+                          deleteSourceAfterSuccess: e.target.checked,
                         })
                       }
                     />
@@ -703,7 +853,11 @@ export function Dashboard() {
               {toolList.length === 0 ? (
                 <div className="dash-empty">
                   <Activity size={28} />
-                  <p>Araç bilgileri yükleniyor veya arka uç bağlantısı yok.</p>
+                  <p>
+                    {lang === "tr"
+                      ? "Araç bilgileri yükleniyor..."
+                      : "Loading tool status..."}
+                  </p>
                 </div>
               ) : (
                 toolList.map((tool) => (
@@ -718,18 +872,21 @@ export function Dashboard() {
                       >
                         {tool.installed ? (
                           <>
-                            <CheckCircle2 size={12} /> Kurulu
+                            <CheckCircle2 size={12} /> {tr.installed}
                           </>
                         ) : (
                           <>
-                            <AlertTriangle size={12} /> Eksik
+                            <AlertTriangle size={12} /> {tr.missing}
                           </>
                         )}
                       </span>
                     </div>
 
                     {tool.version && (
-                      <div className="tool-meta">Sürüm: {tool.version}</div>
+                      <div className="tool-meta">
+                        {lang === "tr" ? "Sürüm: " : "Version: "}
+                        {tool.version}
+                      </div>
                     )}
                     {tool.path && (
                       <div className="tool-path" title={tool.path}>
@@ -750,14 +907,16 @@ export function Dashboard() {
               {history.length === 0 ? (
                 <div className="dash-empty">
                   <Clock size={28} />
-                  <p>Henüz kayıtlı bir dönüşüm geçmişi yok.</p>
+                  <p>{tr.noHistory}</p>
                 </div>
               ) : (
                 history.map((entry) => {
                   const accent = CATEGORY_ACCENTS[entry.category] ?? "#38BDF8";
                   const primarySource = entry.sourcePaths[0]
                     ? basename(entry.sourcePaths[0])
-                    : "Dosya";
+                    : lang === "tr"
+                      ? "Dosya"
+                      : "File";
                   const countExtra =
                     entry.sourcePaths.length > 1
                       ? ` (+${entry.sourcePaths.length - 1})`
@@ -783,11 +942,17 @@ export function Dashboard() {
                           <span
                             className={`history-status ${entry.success ? "is-ok" : "is-fail"}`}
                           >
-                            {entry.success ? "Başarılı" : "Hata"}
+                            {entry.success
+                              ? lang === "tr"
+                                ? "Başarılı"
+                                : "Success"
+                              : lang === "tr"
+                                ? "Hata"
+                                : "Failed"}
                           </span>
                         </div>
                         <div className="history-meta">
-                          <span>{formatTimestamp(entry.timestamp)}</span>
+                          <span>{formatTimestamp(entry.timestamp, lang)}</span>
                           <span>•</span>
                           <span>
                             {formatBytes(entry.inputSizeBytes)}
@@ -812,7 +977,7 @@ export function Dashboard() {
                           onClick={() => void handleReveal(entry)}
                         >
                           <FolderOpen size={13} />
-                          <span>Klasörde Aç</span>
+                          <span>{tr.revealFolder}</span>
                         </button>
                       )}
                     </div>
