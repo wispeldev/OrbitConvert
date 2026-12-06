@@ -18,8 +18,8 @@
   padding: 12px 14px;
   border-radius: 16px;
   background: var(--oc-surface);
-  backdrop-filter: blur(var(--oc-blur));
-  -webkit-backdrop-filter: blur(var(--oc-blur));
+  backdrop-filter: blur(var(--oc-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--oc-blur)) saturate(180%);
   border: 1px solid var(--oc-border);
   box-shadow: var(--oc-shadow);
   color: var(--oc-text);

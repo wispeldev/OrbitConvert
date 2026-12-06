@@ -32,7 +32,7 @@ import "./Dashboard.css";
 type TabId = "settings" | "tools" | "history";
 
 const DEFAULT_CONFIG: AppConfig = {
-  theme: "obsidianGlass",
+  theme: "liquidGlass",
   outputBehavior: "autoDedup",
   deleteSourceAfterSuccess: false,
   missingToolBehavior: "disableWithHint",
@@ -40,7 +40,7 @@ const DEFAULT_CONFIG: AppConfig = {
   enableExplorerHook: true,
   enableMiddleClickHook: true,
   soundEnabled: true,
-  autostart: false,
+  autostart: true,
   maxHistoryEntries: 200,
   customToolPaths: {},
   defaultQuality: 85,
@@ -56,6 +56,24 @@ const THEME_OPTIONS: Array<{
   accent: string;
   border: string;
 }> = [
+  {
+    id: "liquidGlass",
+    name: "Apple Liquid Glass",
+    desc: "visionOS / macOS tarzı yüksek saydamlık ve speküler cam",
+    bg: "linear-gradient(135deg, rgba(24,28,42,0.88) 0%, rgba(38,48,74,0.82) 100%)",
+    ring: "rgba(38, 46, 68, 0.65)",
+    accent: "#38BDF8",
+    border: "rgba(255, 255, 255, 0.36)",
+  },
+  {
+    id: "liquidGlassLight",
+    name: "Apple Frosted Light",
+    desc: "macOS açık buzlu cam ve beyaz rim yansıması",
+    bg: "linear-gradient(135deg, #e7eef8 0%, #f8fafc 100%)",
+    ring: "rgba(255, 255, 255, 0.85)",
+    accent: "#0284C7",
+    border: "rgba(15, 23, 42, 0.22)",
+  },
   {
     id: "obsidianGlass",
     name: "Obsidian Glass",

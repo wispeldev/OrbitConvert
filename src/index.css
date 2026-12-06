@@ -1,36 +1,83 @@
 :root {
   color-scheme: dark;
-  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  /* Default Theme: Obsidian Glass */
-  --oc-surface: rgba(13, 16, 23, 0.86);
-  --oc-surface-elevated: rgba(20, 25, 36, 0.9);
-  --oc-surface-hover: rgba(32, 40, 56, 0.94);
-  --oc-surface-solid: #0d1017;
-  --oc-surface-muted: rgba(255, 255, 255, 0.045);
-  --oc-border: rgba(255, 255, 255, 0.14);
-  --oc-border-strong: rgba(255, 255, 255, 0.26);
-  --oc-text: #f4f6fb;
-  --oc-text-secondary: rgba(226, 232, 240, 0.72);
-  --oc-text-muted: rgba(148, 163, 184, 0.75);
-  --oc-blur: 22px;
-  --oc-shadow: 0 20px 52px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  --oc-ring-bg: rgba(13, 16, 23, 0.84);
-  --oc-ring-hover: rgba(24, 31, 46, 0.94);
-  --oc-ring-disabled: rgba(13, 16, 23, 0.56);
-  --oc-hub-bg: rgba(11, 14, 21, 0.92);
+  /* Default Theme: Apple Liquid Glass (Dark / visionOS) */
+  --oc-surface: rgba(24, 28, 40, 0.56);
+  --oc-surface-elevated: rgba(36, 42, 60, 0.64);
+  --oc-surface-hover: rgba(54, 64, 90, 0.74);
+  --oc-surface-solid: rgba(20, 24, 35, 0.78);
+  --oc-surface-muted: rgba(255, 255, 255, 0.08);
+  --oc-border: rgba(255, 255, 255, 0.24);
+  --oc-border-strong: rgba(255, 255, 255, 0.46);
+  --oc-text: #f8fafc;
+  --oc-text-secondary: rgba(241, 245, 249, 0.78);
+  --oc-text-muted: rgba(203, 213, 225, 0.74);
+  --oc-blur: 32px;
+  --oc-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --oc-ring-bg: rgba(24, 28, 40, 0.56);
+  --oc-ring-hover: rgba(48, 56, 78, 0.74);
+  --oc-ring-disabled: rgba(20, 24, 35, 0.36);
+  --oc-hub-bg: rgba(18, 22, 33, 0.68);
   --oc-accent: #38bdf8;
-  --oc-accent-glow: rgba(56, 189, 248, 0.35);
-  --oc-success: #10b981;
-  --oc-warning: #f59e0b;
-  --oc-danger: #f43f5e;
-  --oc-dashboard-bg: radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.11), transparent 42%),
-    radial-gradient(circle at 86% 88%, rgba(168, 85, 247, 0.11), transparent 44%),
-    #0a0d14;
+  --oc-accent-glow: rgba(56, 189, 248, 0.4);
+  --oc-success: #34d399;
+  --oc-warning: #fbbf24;
+  --oc-danger: #fb7185;
+  --oc-dashboard-bg: linear-gradient(145deg, rgba(16, 20, 32, 0.54) 0%, rgba(10, 14, 24, 0.62) 100%);
+}
+
+[data-theme="liquidGlass"] {
+  color-scheme: dark;
+  --oc-surface: rgba(24, 28, 40, 0.56);
+  --oc-surface-elevated: rgba(36, 42, 60, 0.64);
+  --oc-surface-hover: rgba(54, 64, 90, 0.74);
+  --oc-surface-solid: rgba(20, 24, 35, 0.78);
+  --oc-surface-muted: rgba(255, 255, 255, 0.08);
+  --oc-border: rgba(255, 255, 255, 0.24);
+  --oc-border-strong: rgba(255, 255, 255, 0.46);
+  --oc-text: #f8fafc;
+  --oc-text-secondary: rgba(241, 245, 249, 0.78);
+  --oc-text-muted: rgba(203, 213, 225, 0.74);
+  --oc-blur: 32px;
+  --oc-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --oc-ring-bg: rgba(24, 28, 40, 0.56);
+  --oc-ring-hover: rgba(48, 56, 78, 0.74);
+  --oc-ring-disabled: rgba(20, 24, 35, 0.36);
+  --oc-hub-bg: rgba(18, 22, 33, 0.68);
+  --oc-accent: #38bdf8;
+  --oc-accent-glow: rgba(56, 189, 248, 0.4);
+  --oc-dashboard-bg: linear-gradient(145deg, rgba(16, 20, 32, 0.54) 0%, rgba(10, 14, 24, 0.62) 100%);
+}
+
+[data-theme="liquidGlassLight"] {
+  color-scheme: light;
+  --oc-surface: rgba(250, 252, 255, 0.64);
+  --oc-surface-elevated: rgba(255, 255, 255, 0.78);
+  --oc-surface-hover: rgba(255, 255, 255, 0.9);
+  --oc-surface-solid: rgba(244, 247, 252, 0.88);
+  --oc-surface-muted: rgba(15, 23, 42, 0.055);
+  --oc-border: rgba(255, 255, 255, 0.78);
+  --oc-border-strong: rgba(15, 23, 42, 0.22);
+  --oc-text: #0f172a;
+  --oc-text-secondary: rgba(15, 23, 42, 0.74);
+  --oc-text-muted: rgba(51, 65, 85, 0.72);
+  --oc-blur: 32px;
+  --oc-shadow: 0 22px 54px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --oc-ring-bg: rgba(248, 250, 252, 0.64);
+  --oc-ring-hover: rgba(255, 255, 255, 0.88);
+  --oc-ring-disabled: rgba(241, 245, 249, 0.42);
+  --oc-hub-bg: rgba(255, 255, 255, 0.78);
+  --oc-accent: #0284c7;
+  --oc-accent-glow: rgba(2, 132, 199, 0.28);
+  --oc-success: #059669;
+  --oc-warning: #d97706;
+  --oc-danger: #e11d48;
+  --oc-dashboard-bg: linear-gradient(145deg, rgba(242, 246, 252, 0.62) 0%, rgba(232, 238, 248, 0.68) 100%);
 }
 
 [data-theme="obsidianGlass"] {

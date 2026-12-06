@@ -21,7 +21,7 @@ use std::os::windows::process::CommandExt;
 use crate::converters::ConverterRegistry;
 use crate::types::{
     AppConfig, ConvertOptions, DetectedTools, FileCategory, HistoryEntry, ProgressStatus,
-    ProgressUpdate, RadialMenuPayload,
+    ProgressUpdate, RadialMenuPayload, ThemeId,
 };
 use crate::win_hook::hook::{RADIAL_WINDOW_HEIGHT, RADIAL_WINDOW_WIDTH};
 use crate::win_hook::HookEvent;
@@ -55,6 +55,60 @@ fn hide_radial_overlay(app: &AppHandle) {
 struct RadialMouseUpPayload {
     cursor_x: i32,
     cursor_y: i32,
+}
+
+fn apply_apple_glass_backdrop(win: &WebviewWindow, theme: ThemeId) {
+    #[cfg(windows)]
+    {
+        use windows::Win32::Graphics::Dwm::{
+            DwmSetWindowAttribute, DWMSBT_MAINWINDOW, DWMSBT_TRANSIENTWINDOW,
+            DWMWA_SYSTEMBACKDROP_TYPE, DWMWA_USE_IMMERSIVE_DARK_MODE,
+            DWMWA_WINDOW_CORNER_PREFERENCE, DWMWCP_ROUND,
+        };
+
+        if let Ok(raw_hwnd) = win.hwnd() {
+            let hwnd = windows::Win32::Foundation::HWND(raw_hwnd.0);
+            let is_light = matches!(theme, ThemeId::LiquidGlassLight);
+            let dark_mode: i32 = if is_light { 0 } else { 1 };
+            let corner_pref: u32 = DWMWCP_ROUND.0 as u32;
+            let acrylic_type: u32 = DWMSBT_TRANSIENTWINDOW.0 as u32;
+            let mica_type: u32 = DWMSBT_MAINWINDOW.0 as u32;
+
+            unsafe {
+                let _ = DwmSetWindowAttribute(
+                    hwnd,
+                    DWMWA_USE_IMMERSIVE_DARK_MODE,
+                    (&dark_mode as *const i32).cast(),
+                    std::mem::size_of::<i32>() as u32,
+                );
+                let _ = DwmSetWindowAttribute(
+                    hwnd,
+                    DWMWA_WINDOW_CORNER_PREFERENCE,
+                    (&corner_pref as *const u32).cast(),
+                    std::mem::size_of::<u32>() as u32,
+                );
+                if DwmSetWindowAttribute(
+                    hwnd,
+                    DWMWA_SYSTEMBACKDROP_TYPE,
+                    (&acrylic_type as *const u32).cast(),
+                    std::mem::size_of::<u32>() as u32,
+                )
+                .is_err()
+                {
+                    let _ = DwmSetWindowAttribute(
+                        hwnd,
+                        DWMWA_SYSTEMBACKDROP_TYPE,
+                        (&mica_type as *const u32).cast(),
+                        std::mem::size_of::<u32>() as u32,
+                    );
+                }
+            }
+        }
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = (win, theme);
+    }
 }
 
 fn show_settings_window(app: &AppHandle) {
@@ -348,6 +402,10 @@ async fn apply_and_save_config(
 
     config::save_config(app, &new_config)?;
     *state.config.write().await = new_config.clone();
+
+    if let Some(dash) = app.get_webview_window("settings-dashboard") {
+        apply_apple_glass_backdrop(&dash, new_config.theme);
+    }
 
     let _ = app.emit("config://updated", &new_config);
     Ok(())
@@ -872,6 +930,8 @@ pub fn run() {
             let handle = app.handle().clone();
             let loaded_config = config::load_config(&handle);
             let loaded_history = config::load_history(&handle);
+            let initial_theme = loaded_config.theme;
+            let initial_autostart = loaded_config.autostart;
             let hook_enabled = Arc::new(AtomicBool::new(loaded_config.enable_explorer_hook));
             let radial_open = Arc::new(AtomicBool::new(false));
 
@@ -892,6 +952,14 @@ pub fn run() {
 
             app.manage(state);
             setup_tray(app)?;
+
+            if initial_autostart {
+                let _ = config::set_autostart(true);
+            }
+
+            if let Some(dash) = handle.get_webview_window("settings-dashboard") {
+                apply_apple_glass_backdrop(&dash, initial_theme);
+            }
 
             if !std::env::args().any(|a| a == "--minimized") {
                 show_settings_window(&handle);

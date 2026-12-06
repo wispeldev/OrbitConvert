@@ -17,6 +17,8 @@ export type FileCategory =
   | "unknown";
 
 export type ThemeId =
+  | "liquidGlass"
+  | "liquidGlassLight"
   | "obsidianGlass"
   | "cyberpunkNeon"
   | "minimalistMonochrome"

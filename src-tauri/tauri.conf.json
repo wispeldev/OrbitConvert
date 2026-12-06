@@ -42,6 +42,7 @@
         "title": "OrbitConvert",
         "width": 880,
         "height": 640,
+        "transparent": true,
         "visible": false,
         "center": true,
         "resizable": true

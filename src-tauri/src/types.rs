@@ -68,6 +68,8 @@ impl FileCategory {
 #[serde(rename_all = "camelCase")]
 pub enum ThemeId {
     #[default]
+    LiquidGlass,
+    LiquidGlassLight,
     ObsidianGlass,
     CyberpunkNeon,
     MinimalistMonochrome,
@@ -289,7 +291,7 @@ pub struct AppConfig {
 impl Default for AppConfig {
     fn default() -> Self {
         Self {
-            theme: ThemeId::ObsidianGlass,
+            theme: ThemeId::LiquidGlass,
             output_behavior: OutputBehavior::AutoDedup,
             delete_source_after_success: false,
             missing_tool_behavior: MissingToolBehavior::DisableWithHint,
@@ -297,7 +299,7 @@ impl Default for AppConfig {
             enable_explorer_hook: true,
             enable_middle_click_hook: true,
             sound_enabled: true,
-            autostart: false,
+            autostart: true,
             max_history_entries: 200,
             custom_tool_paths: HashMap::new(),
             default_quality: 85,

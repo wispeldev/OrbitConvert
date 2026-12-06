@@ -718,9 +718,14 @@ export function RadialMenu({
             />
           </filter>
           <radialGradient id="hub-radial-sheen" cx="50%" cy="28%" r="72%">
-            <stop offset="0%" stopColor="rgba(255,255,255,0.14)" />
+            <stop offset="0%" stopColor="rgba(255,255,255,0.22)" />
             <stop offset="100%" stopColor="rgba(255,255,255,0.0)" />
           </radialGradient>
+          <linearGradient id="glass-specular-sheen" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="rgba(255,255,255,0.18)" />
+            <stop offset="48%" stopColor="rgba(255,255,255,0.03)" />
+            <stop offset="100%" stopColor="rgba(255,255,255,0.0)" />
+          </linearGradient>
         </defs>
 
         {/* Subtle decorative outer orbit track */}
@@ -760,6 +765,11 @@ export function RadialMenu({
                 }
               >
                 <path d={slice.path} className="radial-slice-bg" />
+                <path
+                  d={slice.path}
+                  fill="url(#glass-specular-sheen)"
+                  pointerEvents="none"
+                />
                 <path d={slice.path} className="radial-slice-border" />
 
                 <foreignObject
@@ -837,6 +847,11 @@ export function RadialMenu({
                   }
                 >
                   <path d={sub.path} className="radial-sub-bg" />
+                  <path
+                    d={sub.path}
+                    fill="url(#glass-specular-sheen)"
+                    pointerEvents="none"
+                  />
                   <path d={sub.path} className="radial-sub-border" />
                   <foreignObject
                     x={sub.labelX - 38}

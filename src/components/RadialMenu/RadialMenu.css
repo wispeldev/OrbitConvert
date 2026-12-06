@@ -131,6 +131,23 @@
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
 }
 
+[data-theme="liquidGlassLight"] .radial-slice-label,
+[data-theme="liquidGlassLight"] .radial-sub-label {
+  text-shadow: none;
+}
+
+[data-theme="liquidGlass"] .radial-slice-border,
+[data-theme="liquidGlassLight"] .radial-slice-border,
+[data-theme="liquidGlass"] .radial-sub-border,
+[data-theme="liquidGlassLight"] .radial-sub-border {
+  stroke-width: 1.15;
+}
+
+[data-theme="liquidGlass"] .radial-hub-ring,
+[data-theme="liquidGlassLight"] .radial-hub-ring {
+  stroke-width: 1.75;
+}
+
 .radial-chevron path {
   fill: none;
   stroke: var(--oc-text-muted);
